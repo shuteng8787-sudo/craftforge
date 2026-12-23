@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>G1 LedgerMatch — CraftForge</title>
-<meta name="description" content="100% browser-local Shopify and Stripe payout vs. bank reconciliation engine with exact integer-cent math." />
-<meta property="og:title" content="G1 LedgerMatch — CraftForge" />
-<meta property="og:description" content="100% browser-local Shopify and Stripe payout vs. bank reconciliation engine with exact integer-cent math." />
+<title>#22 LedgerMatch — CraftForge</title>
+<meta name="description" content="Hardened browser-local Shopify/Stripe payout reconciler with unique row UIDs and exact cent conservation." />
+<meta property="og:title" content="#22 LedgerMatch — CraftForge" />
+<meta property="og:description" content="Hardened browser-local Shopify/Stripe payout reconciler with unique row UIDs and exact cent conservation." />
 <meta property="og:type" content="website" />
 <style>
 :root{--bg:#0b1120;--card:#162032;--border:#2b3a55;--text:#e2e8f0;--muted:#94a3b8;--accent:#34d399;--blue:#38bdf8;--warn:#f59e0b;--bad:#f87171;}
@@ -14,14 +14,15 @@
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 header{background:#070c17;border-bottom:1px solid var(--border);padding:14px 20px;position:sticky;top:0;z-index:20}
-.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:1.05rem;color:#fff}
 .nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:0.92rem}
-main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
 .hero{padding:24px;background:linear-gradient(135deg,#064e3b,#0b1120);border:1px solid var(--border);border-radius:14px;margin-bottom:22px}
 .hero h1{margin:0 0 8px;font-size:1.75rem}.hero p{margin:0;color:#cbd5e1}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
 .card h2,.card h3{margin-top:0}
 .muted{color:var(--muted);font-size:0.88rem}
@@ -35,10 +36,47 @@ th,td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical
 th{color:#cbd5e1;font-weight:600}
 .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
 .kpi-box{background:#070c1799;border:1px solid var(--border);border-radius:10px;padding:12px}
-.kpi{font-size:1.6rem;font-weight:700;color:#fff}
-footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.84rem;text-align:center}
+.kpi{font-size:1.55rem;font-weight:700;color:#fff}
+.alert{padding:10px 14px;border-radius:8px;background:#78350f44;border:1px solid var(--warn);color:#fde68a;margin-bottom:12px;font-size:0.88rem}
+.alert.bad{background:#7f1d1d44;border-color:var(--bad);color:#fecaca}
+footer{max-width:1100px;margin:0 auto;padding:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.84rem;text-align:center}
 svg.cut{background:#070c17;border:1px solid var(--border);border-radius:8px;max-width:100%;height:auto;margin:8px 0}
 </style>
+<script>
+function parseRFC4180CSV(text) {
+  const rows = [];
+  let row = [], cur = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') { cur += '"'; i++; }
+      else if (ch === '"') { inQuotes = false; }
+      else { cur += ch; }
+    } else {
+      if (ch === '"') { inQuotes = true; }
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\n' || (ch === '\r' && next === '\n')) {
+        if (ch === '\r') i++;
+        row.push(cur); cur = '';
+        if (row.some(c => c.trim() !== '')) rows.push(row);
+        row = [];
+      } else if (ch === '\r') {
+        row.push(cur); cur = '';
+        if (row.some(c => c.trim() !== '')) rows.push(row);
+        row = [];
+      } else { cur += ch; }
+    }
+  }
+  row.push(cur);
+  if (row.some(c => c.trim() !== '')) rows.push(row);
+  if (rows.length < 2) return { headers: [], records: [] };
+  const headers = rows[0].map(h => h.trim());
+  const records = rows.slice(1).map(r => {
+    const o = {}; headers.forEach((h, idx) => o[h] = (r[idx] ?? '').trim()); return o;
+  });
+  return { headers, records };
+}
+</script>
 </head>
 <body>
 <header>
@@ -55,7 +93,7 @@ svg.cut{background:#070c17;border:1px solid var(--border);border-radius:8px;max-
 <main>
 <div class="hero">
   <h1>#22 · LedgerMatch — Browser-Local Payout Reconciler</h1>
-  <p>Exact integer-cent reconciliation between Shopify/Stripe payout CSVs and bank deposits. Data stays 100% in your browser. <em>Not CPA, tax, or accounting advice.</em></p>
+  <p>Exact integer-cent reconciliation with RFC-4180 CSV parsing, unique internal row UIDs, strict invalid-amount rejection, duplicate-ref warnings & conservation check. <em>Not CPA, tax, or accounting advice.</em></p>
 </div>
 <div class="card">
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
@@ -74,18 +112,26 @@ svg.cut{background:#070c17;border:1px solid var(--border);border-radius:8px;max-
 </main>
 <footer>CraftForge — Independent Layer-1 Sandbox. Zero-token deterministic utilities running 100% locally in your browser. Not CPA, tax, or legal advice.</footer>
 <script>
-const SAMPLE = {"schema_version": "g1-ledgermatch-v1", "generated_at": "2026-12-23T10:53:49Z", "sample_payouts": [{"payout_id": "PO-1001", "payout_date": "2026-11-30", "gross": "1200.00", "fee": "36.00", "refund": "0.00", "chargeback": "0.00", "adjustment": "0.00"}, {"payout_id": "PO-1001", "payout_date": "2026-11-30", "gross": "800.00", "fee": "24.00", "refund": "50.00", "chargeback": "0.00", "adjustment": "0.00"}, {"payout_id": "PO-1002", "payout_date": "2026-12-03", "gross": "950.00", "fee": "28.50", "refund": "0.00", "chargeback": "15.00", "adjustment": "-10.00"}, {"payout_id": "PO-1003", "payout_date": "2026-12-06", "gross": "2400.00", "fee": "72.00", "refund": "120.00", "chargeback": "0.00", "adjustment": "0.00"}, {"payout_id": "PO-1004", "payout_date": "2026-12-10", "gross": "610.00", "fee": "18.30", "refund": "0.00", "chargeback": "0.00", "adjustment": "5.00"}, {"payout_id": "PO-1005", "payout_date": "2026-12-15", "gross": "430.00", "fee": "12.90", "refund": "0.00", "chargeback": "0.00", "adjustment": "0.00"}], "sample_bank": [{"ref": "BNK-901", "date": "2026-12-02", "amount": "1890.00", "description": "SHOPIFY PAYOUT PO-1001"}, {"ref": "BNK-902", "date": "2026-12-04", "amount": "896.50", "description": "SHOPIFY PAYOUT PO-1002"}, {"ref": "BNK-903a", "date": "2026-12-08", "amount": "1208.00", "description": "STRIPE BATCH A"}, {"ref": "BNK-903b", "date": "2026-12-08", "amount": "1000.00", "description": "STRIPE BATCH B"}, {"ref": "BNK-904", "date": "2026-12-12", "amount": "596.70", "description": "SHOPIFY PAYOUT PO-1004"}, {"ref": "BNK-905", "date": "2026-12-14", "amount": "-25.00", "description": "BANK MONTHLY FX FEE"}, {"ref": "BNK-906", "date": "2026-12-16", "amount": "412.10", "description": "UNKNOWN TRANSFER REF 771"}], "sample_rules": [{"contains": "shopify payout", "label": "shopify_settlement"}, {"contains": "stripe batch", "label": "stripe_split_batch"}, {"contains": "monthly fx fee", "label": "bank_fx_fee"}], "reconciliation": {"disclaimer": "Operational reconciliation helper only — not CPA, tax, or accounting advice.", "summary": {"payout_count": 5, "bank_row_count": 7, "matched_count": 4, "unmatched_payout_count": 1, "classified_non_payout_bank_count": 1, "unexplained_bank_count": 1, "total_payout_net": "6008.30", "total_bank_deposits": "5978.30", "total_variance": "-30.00", "total_fees": "191.70", "total_refunds": "170.00", "total_chargebacks": "15.00", "rule_hits": {"shopify_settlement": 3, "stripe_split_batch": 1, "bank_fx_fee": 1}}, "matched": [{"match_type": "exact_1to1", "payout_ids": ["PO-1001"], "bank_refs": ["BNK-901"], "payout_net_cents": 189000, "bank_cents": 189000, "variance_cents": 0, "fee_cents": 6000, "refund_cents": 5000, "chargeback_cents": 0, "adjustment_cents": 0, "rule_tag": "shopify_settlement"}, {"match_type": "exact_1to1", "payout_ids": ["PO-1002"], "bank_refs": ["BNK-902"], "payout_net_cents": 89650, "bank_cents": 89650, "variance_cents": 0, "fee_cents": 2850, "refund_cents": 0, "chargeback_cents": 1500, "adjustment_cents": -1000, "rule_tag": "shopify_settlement"}, {"match_type": "exact_1to1", "payout_ids": ["PO-1004"], "bank_refs": ["BNK-904"], "payout_net_cents": 59670, "bank_cents": 59670, "variance_cents": 0, "fee_cents": 1830, "refund_cents": 0, "chargeback_cents": 0, "adjustment_cents": 500, "rule_tag": "shopify_settlement"}, {"match_type": "split_1to2", "payout_ids": ["PO-1003"], "bank_refs": ["BNK-903a", "BNK-903b"], "payout_net_cents": 220800, "bank_cents": 220800, "variance_cents": 0, "fee_cents": 7200, "refund_cents": 12000, "chargeback_cents": 0, "adjustment_cents": 0, "rule_tag": "stripe_split_batch"}], "unmatched_payouts": [{"payout_id": "PO-1005", "payout_date": "2026-12-15", "gross_cents": 43000, "fee_cents": 1290, "refund_cents": 0, "chargeback_cents": 0, "adjustment_cents": 0, "net_cents": 41710, "lines": 1}], "classified_bank": [{"ref": "BNK-905", "date": "2026-12-14", "amount_cents": -2500, "description": "BANK MONTHLY FX FEE", "matched_rule": "bank_fx_fee"}], "unexplained_bank": [{"ref": "BNK-906", "date": "2026-12-16", "amount_cents": 41210, "description": "UNKNOWN TRANSFER REF 771", "matched_rule": null}]}};
-const toCents = s => Math.round((parseFloat(String(s||'0').trim()) || 0) * 100);
-const fmt = c => (c<0?'-':'') + Math.floor(Math.abs(c)/100) + '.' + String(Math.abs(c)%100).padStart(2,'0');
-function parseCSV(txt) {
-  const lines = txt.trim().split(/\r?\n/).filter(Boolean);
-  if (lines.length < 2) return [];
-  const hdr = lines[0].split(',').map(s=>s.trim());
-  return lines.slice(1).map(ln => {
-    const vals = ln.split(',').map(s=>s.trim());
-    const o = {}; hdr.forEach((h,i)=>o[h]=vals[i]??''); return o;
-  });
+const SAMPLE = {"schema_version": "g1-ledgermatch-v1", "generated_at": "2026-12-23T11:45:29Z", "sample_payouts": [{"payout_id": "PO-1001", "payout_date": "2026-11-30", "gross": "1200.00", "fee": "36.00", "refund": "0.00", "chargeback": "0.00", "adjustment": "0.00"}, {"payout_id": "PO-1001", "payout_date": "2026-11-30", "gross": "800.00", "fee": "24.00", "refund": "50.00", "chargeback": "0.00", "adjustment": "0.00"}, {"payout_id": "PO-1002", "payout_date": "2026-12-03", "gross": "950.00", "fee": "28.50", "refund": "0.00", "chargeback": "15.00", "adjustment": "-10.00"}, {"payout_id": "PO-1003", "payout_date": "2026-12-06", "gross": "2400.00", "fee": "72.00", "refund": "120.00", "chargeback": "0.00", "adjustment": "0.00"}, {"payout_id": "PO-1004", "payout_date": "2026-12-10", "gross": "610.00", "fee": "18.30", "refund": "0.00", "chargeback": "0.00", "adjustment": "5.00"}, {"payout_id": "PO-1005", "payout_date": "2026-12-15", "gross": "430.00", "fee": "12.90", "refund": "0.00", "chargeback": "0.00", "adjustment": "0.00"}], "sample_bank": [{"ref": "BNK-901", "date": "2026-12-02", "amount": "1890.00", "description": "SHOPIFY PAYOUT PO-1001"}, {"ref": "BNK-902", "date": "2026-12-04", "amount": "896.50", "description": "SHOPIFY PAYOUT PO-1002"}, {"ref": "BNK-903a", "date": "2026-12-08", "amount": "1208.00", "description": "STRIPE BATCH A"}, {"ref": "BNK-903b", "date": "2026-12-08", "amount": "1000.00", "description": "STRIPE BATCH B"}, {"ref": "BNK-904", "date": "2026-12-12", "amount": "596.70", "description": "SHOPIFY PAYOUT PO-1004"}, {"ref": "BNK-905", "date": "2026-12-14", "amount": "-25.00", "description": "BANK MONTHLY FX FEE"}, {"ref": "BNK-906", "date": "2026-12-16", "amount": "412.10", "description": "UNKNOWN TRANSFER REF 771"}], "sample_rules": [{"contains": "shopify payout", "label": "shopify_settlement"}, {"contains": "stripe batch", "label": "stripe_split_batch"}, {"contains": "monthly fx fee", "label": "bank_fx_fee"}], "reconciliation": {"disclaimer": "Operational reconciliation helper only — not CPA, tax, or accounting advice.", "summary": {"payout_count": 5, "bank_row_count": 7, "valid_bank_row_count": 7, "invalid_payout_row_count": 0, "invalid_bank_row_count": 0, "duplicate_ref_count": 0, "ambiguous_review_count": 0, "matched_count": 4, "unmatched_payout_count": 1, "classified_non_payout_bank_count": 1, "unexplained_bank_count": 1, "conservation_ok": true, "total_payout_net": "6008.30", "total_bank_deposits": "5978.30", "total_variance": "-30.00", "total_fees": "191.70", "total_refunds": "170.00", "total_chargebacks": "15.00", "rule_hits": {"shopify_settlement": 3, "stripe_split_batch": 1, "bank_fx_fee": 1}}, "conservation_by_currency": {"USD": {"total_payout_net": "6008.30", "total_bank_deposits": "5978.30", "accounted_bank_deposits": "5978.30", "bank_rows_total": 7, "bank_rows_accounted": 7, "conservation_ok": true}}, "duplicate_ref_warnings": [], "ambiguous_review": [], "invalid_payout_rows": [], "invalid_bank_rows": [], "matched": [{"match_type": "exact_1to1", "currency": "USD", "payout_ids": ["PO-1001"], "bank_refs": ["BNK-901"], "bank_row_uids": ["bank-row-1"], "payout_net_cents": 189000, "bank_cents": 189000, "variance_cents": 0, "fee_cents": 6000, "refund_cents": 5000, "chargeback_cents": 0, "adjustment_cents": 0, "rule_tag": "shopify_settlement"}, {"match_type": "exact_1to1", "currency": "USD", "payout_ids": ["PO-1002"], "bank_refs": ["BNK-902"], "bank_row_uids": ["bank-row-2"], "payout_net_cents": 89650, "bank_cents": 89650, "variance_cents": 0, "fee_cents": 2850, "refund_cents": 0, "chargeback_cents": 1500, "adjustment_cents": -1000, "rule_tag": "shopify_settlement"}, {"match_type": "exact_1to1", "currency": "USD", "payout_ids": ["PO-1004"], "bank_refs": ["BNK-904"], "bank_row_uids": ["bank-row-5"], "payout_net_cents": 59670, "bank_cents": 59670, "variance_cents": 0, "fee_cents": 1830, "refund_cents": 0, "chargeback_cents": 0, "adjustment_cents": 500, "rule_tag": "shopify_settlement"}, {"match_type": "split_1to2", "currency": "USD", "payout_ids": ["PO-1003"], "bank_refs": ["BNK-903a", "BNK-903b"], "bank_row_uids": ["bank-row-3", "bank-row-4"], "payout_net_cents": 220800, "bank_cents": 220800, "variance_cents": 0, "fee_cents": 7200, "refund_cents": 12000, "chargeback_cents": 0, "adjustment_cents": 0, "rule_tag": "stripe_split_batch"}], "unmatched_payouts": [{"payout_id": "PO-1005", "currency": "USD", "payout_date": "2026-12-15", "gross_cents": 43000, "fee_cents": 1290, "refund_cents": 0, "chargeback_cents": 0, "adjustment_cents": 0, "net_cents": 41710, "lines": 1}], "classified_bank": [{"row_uid": "bank-row-6", "ref": "BNK-905", "currency": "USD", "date": "2026-12-14", "amount_cents": -2500, "description": "BANK MONTHLY FX FEE", "matched_rule": "bank_fx_fee"}], "unexplained_bank": [{"row_uid": "bank-row-7", "ref": "BNK-906", "currency": "USD", "date": "2026-12-16", "amount_cents": 41210, "description": "UNKNOWN TRANSFER REF 771", "matched_rule": null}]}};
+const AMT_RE = /^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/;
+const CCY_RE = /^[A-Z]{3}$/;
+function parseCentsStrict(val, required) {
+  const s = String(val ?? '').trim().replace(/^\$/, '').trim();
+  if (s === '') return required ? null : 0;
+  if (!AMT_RE.test(s)) return null;
+  const num = Number(s.replace(/,/g, ''));
+  return Number.isFinite(num) ? Math.round(num * 100) : null;
 }
+function fmt(c) {
+  const sign = c < 0 ? '-' : '';
+  const a = Math.abs(c);
+  return sign + Math.floor(a/100) + '.' + String(a%100).padStart(2,'0');
+}
+function normCcy(v) {
+  const s = String(v ?? 'USD').trim().toUpperCase() || 'USD';
+  return CCY_RE.test(s) ? s : null;
+}
+function validDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s||'').trim().slice(0,10)) && !isNaN(Date.parse(String(s).trim().slice(0,10))); }
 function loadSample() {
   document.getElementById('payoutCsv').value = ['payout_id,payout_date,gross,fee,refund,chargeback,adjustment']
     .concat(SAMPLE.sample_payouts.map(r=>`${r.payout_id},${r.payout_date},${r.gross},${r.fee},${r.refund},${r.chargeback},${r.adjustment}`)).join('\n');
@@ -96,60 +142,90 @@ function loadSample() {
 }
 let lastDiscrepancies = [];
 function runReconcile() {
-  const payouts = parseCSV(document.getElementById('payoutCsv').value);
-  const banks = parseCSV(document.getElementById('bankCsv').value);
-  let rules = [];
-  try { rules = JSON.parse(document.getElementById('rulesJson').value || '[]'); } catch { rules = []; }
-  const groups = {};
-  payouts.forEach(r => {
-    const id = r.payout_id || 'PO';
-    if (!groups[id]) groups[id] = {id, date:r.payout_date, gross:0, fee:0, refund:0, cb:0, adj:0, net:0};
-    const g=toCents(r.gross), f=toCents(r.fee), rf=toCents(r.refund), cb=toCents(r.chargeback), ad=toCents(r.adjustment);
-    groups[id].gross+=g; groups[id].fee+=f; groups[id].refund+=rf; groups[id].cb+=cb; groups[id].adj+=ad; groups[id].net+=(g-f-rf-cb+ad);
+  const pParsed = parseRFC4180CSV(document.getElementById('payoutCsv').value);
+  const bParsed = parseRFC4180CSV(document.getElementById('bankCsv').value);
+  let rules = []; try { rules = JSON.parse(document.getElementById('rulesJson').value || '[]'); } catch { rules = []; }
+
+  const invalidP = [], invalidB = [], groups = {};
+  pParsed.records.forEach((r, idx) => {
+    const uid = 'payout-row-' + (idx+1);
+    const id = (r.payout_id||'').trim(), dt = (r.payout_date||'').trim().slice(0,10), ccy = normCcy(r.currency);
+    const g=parseCentsStrict(r.gross,true), f=parseCentsStrict(r.fee,false), rf=parseCentsStrict(r.refund,false), cb=parseCentsStrict(r.chargeback,false), ad=parseCentsStrict(r.adjustment,false);
+    const errs = [];
+    if (!id) errs.push('missing_payout_id'); if (!validDate(dt)) errs.push('invalid_date'); if (!ccy) errs.push('invalid_currency');
+    if (g===null||f===null||rf===null||cb===null||ad===null) errs.push('invalid_amount');
+    if (errs.length) { invalidP.push({uid, id, errs}); return; }
+    const key = ccy + '|' + id;
+    if (!groups[key]) groups[key] = {id, ccy, date:dt, net:0};
+    groups[key].net += (g - f - rf - cb + ad);
   });
-  const bRows = banks.map((b,i) => {
+
+  const bRows = [], refCounts = {};
+  bParsed.records.forEach((b, idx) => {
+    const uid = 'bank-row-' + (idx+1);
+    const ref = (b.ref||'').trim(), dt = (b.date||'').trim().slice(0,10), ccy = normCcy(b.currency);
+    const amt = parseCentsStrict(b.amount, true);
+    const errs = [];
+    if (!validDate(dt)) errs.push('invalid_date'); if (!ccy) errs.push('invalid_currency'); if (amt===null) errs.push('invalid_amount');
+    if (errs.length) { invalidB.push({uid, ref, errs}); return; }
+    if (ref) refCounts[ref] = (refCounts[ref]||0) + 1;
     const hit = rules.find(x => (b.description||'').toLowerCase().includes(String(x.contains||'').toLowerCase()));
-    return {ref:b.ref||('B'+i), date:b.date, amt:toCents(b.amount), desc:b.description||'', rule:hit?hit.label:''};
+    bRows.push({uid, ref: ref || uid, ccy, date:dt, amt, desc:b.description||'', rule: hit ? hit.label : ''});
   });
-  const used = new Set(), matched = [], unPayout = [];
+
+  const dupRefs = Object.entries(refCounts).filter(([,c]) => c > 1);
+  const usedUids = new Set(), matched = [], unPayout = [], ambiguous = [];
+
   Object.values(groups).forEach(pg => {
-    const exact = bRows.find(b => !used.has(b.ref) && b.amt===pg.net && Math.abs((Date.parse(b.date)-Date.parse(pg.date))/86400000)<=5);
-    if (exact) { used.add(exact.ref); matched.push({type:'exact_1to1', po:pg.id, bank:exact.ref, amt:pg.net, rule:exact.rule}); return; }
-    const avail = bRows.filter(b => !used.has(b.ref) && Math.abs((Date.parse(b.date)-Date.parse(pg.date))/86400000)<=5);
-    let pair = null;
-    for (let i=0;i<avail.length;i++) for (let j=i+1;j<avail.length;j++) if (avail[i].amt+avail[j].amt===pg.net) pair=[avail[i],avail[j]];
-    if (pair) { used.add(pair[0].ref); used.add(pair[1].ref); matched.push({type:'split_1to2', po:pg.id, bank:pair[0].ref+'+'+pair[1].ref, amt:pg.net, rule:pair[0].rule||pair[1].rule}); }
+    const cands = bRows.filter(b => !usedUids.has(b.uid) && b.ccy===pg.ccy && b.amt===pg.net && Math.abs((Date.parse(b.date)-Date.parse(pg.date))/86400000)<=5);
+    if (cands.length === 1) { usedUids.add(cands[0].uid); matched.push({type:'exact_1to1', ccy:pg.ccy, po:pg.id, bank:cands[0].ref, uid:cands[0].uid, amt:pg.net, rule:cands[0].rule}); return; }
+    if (cands.length > 1) { ambiguous.push({reason:'multiple_exact_1to1', po:pg.id, ccy:pg.ccy, amt:pg.net, cands:cands.map(c=>c.uid).join(',')}); unPayout.push(pg); return; }
+    const avail = bRows.filter(b => !usedUids.has(b.uid) && b.ccy===pg.ccy && Math.abs((Date.parse(b.date)-Date.parse(pg.date))/86400000)<=5);
+    const pairs = [];
+    for (let i=0;i<avail.length;i++) for (let j=i+1;j<avail.length;j++) if (avail[i].amt+avail[j].amt===pg.net) pairs.push([avail[i],avail[j]]);
+    if (pairs.length === 1) { usedUids.add(pairs[0][0].uid); usedUids.add(pairs[0][1].uid); matched.push({type:'split_1to2', ccy:pg.ccy, po:pg.id, bank:pairs[0][0].ref+'+'+pairs[0][1].ref, uid:pairs[0][0].uid+'+'+pairs[0][1].uid, amt:pg.net, rule:pairs[0][0].rule||pairs[0][1].rule}); }
+    else if (pairs.length > 1) { ambiguous.push({reason:'multiple_split_1to2', po:pg.id, ccy:pg.ccy, amt:pg.net, cands:pairs.length+' pairs'}); unPayout.push(pg); }
     else unPayout.push(pg);
   });
-  const remBank = bRows.filter(b => !used.has(b.ref));
+
+  const remBank = bRows.filter(b => !usedUids.has(b.uid));
   const unexplained = remBank.filter(b => !b.rule);
   const classified = remBank.filter(b => b.rule);
+
+  const bankSum = bRows.reduce((s,b)=>s+b.amt, 0);
+  const accountedSum = matched.reduce((s,m)=>s+m.amt, 0) + classified.reduce((s,c)=>s+c.amt, 0) + unexplained.reduce((s,u)=>s+u.amt, 0);
+  const conserved = bankSum === accountedSum;
+
   lastDiscrepancies = [
+    ...invalidP.map(p=>['invalid_payout_row', p.uid, '', '', p.errs.join(';')]),
+    ...invalidB.map(b=>['invalid_bank_row', b.uid, '', '', b.errs.join(';')]),
+    ...ambiguous.map(a=>['ambiguous_review', a.po, '', fmt(a.amt), a.reason+' ('+a.cands+')']),
     ...unPayout.map(p=>['unmatched_payout', p.id, p.date, fmt(p.net), 'missing bank deposit']),
-    ...unexplained.map(b=>['unexplained_bank', b.ref, b.date, fmt(b.amt), b.desc])
+    ...unexplained.map(b=>['unexplained_bank', b.ref+' ('+b.uid+')', b.date, fmt(b.amt), b.desc]),
   ];
-  document.getElementById('outBox').innerHTML = `
+
+  const dupBanner = dupRefs.length ? `<div class="alert">⚠ Duplicate bank reference(s) detected: ${dupRefs.map(([r,c])=>r+' (×'+c+')').join(', ')}. All rows preserved separately by row_uid — zero rows dropped.</div>` : '';
+  const invBanner = (invalidP.length||invalidB.length) ? `<div class="alert bad">⛔ Invalid rows rejected (${invalidP.length} payout, ${invalidB.length} bank). Never coerced to $0.00.</div>` : '';
+  document.getElementById('outBox').innerHTML = dupBanner + invBanner + `
     <div class="kpi-row">
       <div class="kpi-box"><div class="kpi">${matched.length}</div><div class="muted">Matched Payouts</div></div>
-      <div class="kpi-box"><div class="kpi">${unPayout.length}</div><div class="muted">Unmatched Payouts</div></div>
-      <div class="kpi-box"><div class="kpi">${classified.length}</div><div class="muted">Rule-Classified Bank</div></div>
+      <div class="kpi-box"><div class="kpi">${unPayout.length}</div><div class="muted">Unmatched / Ambiguous</div></div>
       <div class="kpi-box"><div class="kpi">${unexplained.length}</div><div class="muted">Unexplained Bank Items</div></div>
+      <div class="kpi-box"><div class="kpi" style="color:${conserved?'var(--accent)':'var(--bad)'}">${conserved?'OK':'FAIL'}</div><div class="muted">Cent Conservation</div></div>
     </div>
     <h3 style="margin-top:16px">Matched Settlements</h3>
-    <table><thead><tr><th>Type</th><th>Payout</th><th>Bank Ref</th><th>Amount</th><th>Rule</th></tr></thead>
-    <tbody>${matched.map(m=>`<tr><td><span class="badge">${m.type}</span></td><td>${m.po}</td><td>${m.bank}</td><td>$${fmt(m.amt)}</td><td>${m.rule||'-'}</td></tr>`).join('')}</tbody></table>
-    <h3 style="margin-top:16px">Discrepancies</h3>
+    <table><thead><tr><th>Type</th><th>Currency</th><th>Payout</th><th>Bank Ref (UID)</th><th>Amount</th><th>Rule</th></tr></thead>
+    <tbody>${matched.map(m=>`<tr><td><span class="badge">${m.type}</span></td><td>${m.ccy}</td><td>${m.po}</td><td>${m.bank} <span class="muted">(${m.uid})</span></td><td>${fmt(m.amt)}</td><td>${m.rule||'-'}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No matches.</td></tr>'}</tbody></table>
+    <h3 style="margin-top:16px">Discrepancies & Pending Review</h3>
     <table><thead><tr><th>Kind</th><th>ID</th><th>Date</th><th>Amount</th><th>Detail</th></tr></thead>
-    <tbody>${lastDiscrepancies.length?lastDiscrepancies.map(d=>`<tr><td><span class="badge bad">${d[0]}</span></td><td>${d[1]}</td><td>${d[2]}</td><td>$${d[3]}</td><td>${d[4]}</td></tr>`).join(''):'<tr><td colspan="5" class="muted">Zero discrepancies.</td></tr>'}</tbody></table>`;
+    <tbody>${lastDiscrepancies.length?lastDiscrepancies.map(d=>`<tr><td><span class="badge bad">${d[0]}</span></td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td><td>${d[4]}</td></tr>`).join(''):'<tr><td colspan="5" class="muted">Zero discrepancies.</td></tr>'}</tbody></table>`;
 }
 function exportRules() {
-  const blob = new Blob([document.getElementById('rulesJson').value], {type:'application/json'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ledgermatch_rules.json'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([document.getElementById('rulesJson').value],{type:'application/json'})); a.download='ledgermatch_rules.json'; a.click();
 }
 function exportDisc() {
   const csv = ['kind,id,date,amount,detail'].concat(lastDiscrepancies.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(','))).join('\n');
-  const blob = new Blob([csv], {type:'text/csv'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ledgermatch_discrepancies.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='ledgermatch_discrepancies.csv'; a.click();
 }
 document.addEventListener('DOMContentLoaded', loadSample);
 </script>

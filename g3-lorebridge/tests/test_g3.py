@@ -31,6 +31,13 @@ class TestG3LoreBridge(unittest.TestCase):
         self.assertEqual(parsed["Hello %s"], "你好 %s")
         self.assertEqual(parsed["Multi line"], "多行")
 
+    def test_quoted_csv_comma_no_false_placeholder_error(self) -> None:
+        cat = mod.parse_godot_csv('keys,en,zh\nHELLO,"Hello, %s",你好 %s\n')
+        self.assertEqual(cat["HELLO"]["en"], "Hello, %s")
+        self.assertEqual(cat["HELLO"]["zh"], "你好 %s")
+        qa = mod.run_qa(cat, source_lang="en", target_langs=["zh"])
+        self.assertEqual(qa["issues_count"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

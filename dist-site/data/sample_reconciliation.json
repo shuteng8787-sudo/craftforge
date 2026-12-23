@@ -1,6 +1,6 @@
 {
   "schema_version": "g1-ledgermatch-v1",
-  "generated_at": "2026-12-23T10:53:49Z",
+  "generated_at": "2026-12-23T11:45:29Z",
   "sample_payouts": [
     {
       "payout_id": "PO-1001",
@@ -120,10 +120,16 @@
     "summary": {
       "payout_count": 5,
       "bank_row_count": 7,
+      "valid_bank_row_count": 7,
+      "invalid_payout_row_count": 0,
+      "invalid_bank_row_count": 0,
+      "duplicate_ref_count": 0,
+      "ambiguous_review_count": 0,
       "matched_count": 4,
       "unmatched_payout_count": 1,
       "classified_non_payout_bank_count": 1,
       "unexplained_bank_count": 1,
+      "conservation_ok": true,
       "total_payout_net": "6008.30",
       "total_bank_deposits": "5978.30",
       "total_variance": "-30.00",
@@ -136,14 +142,32 @@
         "bank_fx_fee": 1
       }
     },
+    "conservation_by_currency": {
+      "USD": {
+        "total_payout_net": "6008.30",
+        "total_bank_deposits": "5978.30",
+        "accounted_bank_deposits": "5978.30",
+        "bank_rows_total": 7,
+        "bank_rows_accounted": 7,
+        "conservation_ok": true
+      }
+    },
+    "duplicate_ref_warnings": [],
+    "ambiguous_review": [],
+    "invalid_payout_rows": [],
+    "invalid_bank_rows": [],
     "matched": [
       {
         "match_type": "exact_1to1",
+        "currency": "USD",
         "payout_ids": [
           "PO-1001"
         ],
         "bank_refs": [
           "BNK-901"
+        ],
+        "bank_row_uids": [
+          "bank-row-1"
         ],
         "payout_net_cents": 189000,
         "bank_cents": 189000,
@@ -156,11 +180,15 @@
       },
       {
         "match_type": "exact_1to1",
+        "currency": "USD",
         "payout_ids": [
           "PO-1002"
         ],
         "bank_refs": [
           "BNK-902"
+        ],
+        "bank_row_uids": [
+          "bank-row-2"
         ],
         "payout_net_cents": 89650,
         "bank_cents": 89650,
@@ -173,11 +201,15 @@
       },
       {
         "match_type": "exact_1to1",
+        "currency": "USD",
         "payout_ids": [
           "PO-1004"
         ],
         "bank_refs": [
           "BNK-904"
+        ],
+        "bank_row_uids": [
+          "bank-row-5"
         ],
         "payout_net_cents": 59670,
         "bank_cents": 59670,
@@ -190,12 +222,17 @@
       },
       {
         "match_type": "split_1to2",
+        "currency": "USD",
         "payout_ids": [
           "PO-1003"
         ],
         "bank_refs": [
           "BNK-903a",
           "BNK-903b"
+        ],
+        "bank_row_uids": [
+          "bank-row-3",
+          "bank-row-4"
         ],
         "payout_net_cents": 220800,
         "bank_cents": 220800,
@@ -210,6 +247,7 @@
     "unmatched_payouts": [
       {
         "payout_id": "PO-1005",
+        "currency": "USD",
         "payout_date": "2026-12-15",
         "gross_cents": 43000,
         "fee_cents": 1290,
@@ -222,7 +260,9 @@
     ],
     "classified_bank": [
       {
+        "row_uid": "bank-row-6",
         "ref": "BNK-905",
+        "currency": "USD",
         "date": "2026-12-14",
         "amount_cents": -2500,
         "description": "BANK MONTHLY FX FEE",
@@ -231,7 +271,9 @@
     ],
     "unexplained_bank": [
       {
+        "row_uid": "bank-row-7",
         "ref": "BNK-906",
+        "currency": "USD",
         "date": "2026-12-16",
         "amount_cents": 41210,
         "description": "UNKNOWN TRANSFER REF 771",

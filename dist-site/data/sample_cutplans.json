@@ -1,6 +1,6 @@
 {
   "schema_version": "g5-offcutmind-v1",
-  "generated_at": "2026-12-23T10:53:51Z",
+  "generated_at": "2026-12-23T11:45:31Z",
   "scenarios_count": 4,
   "total_dollars_saved_usd": 225.0,
   "scenarios": [
@@ -127,6 +127,7 @@
               ],
               "salvage": [
                 {
+                  "id": "SALV-OC-103-1",
                   "w": 357,
                   "h": 500,
                   "area": 178500
@@ -214,6 +215,7 @@
               ],
               "salvage": [
                 {
+                  "id": "SALV-NEW-1-5",
                   "w": 631,
                   "h": 240,
                   "area": 151440
@@ -247,11 +249,13 @@
               ],
               "salvage": [
                 {
+                  "id": "SALV-NEW-2-1",
                   "w": 2440,
                   "h": 497,
                   "area": 1212680
                 },
                 {
+                  "id": "SALV-NEW-2-2",
                   "w": 1314,
                   "h": 720,
                   "area": 946080
@@ -264,23 +268,55 @@
           "cost_usd": 144.0,
           "utilization_pct": 55.5,
           "unplaced_count": 0,
+          "unplaced_parts": [],
+          "unused_input_offcuts": [],
           "salvage_offcuts": [
             {
+              "id": "SALV-NEW-2-1",
               "w": 2440,
               "h": 497,
               "area": 1212680
             },
             {
+              "id": "SALV-NEW-2-2",
               "w": 1314,
               "h": 720,
               "area": 946080
             },
             {
+              "id": "SALV-OC-103-1",
               "w": 357,
               "h": 500,
               "area": 178500
             },
             {
+              "id": "SALV-NEW-1-5",
+              "w": 631,
+              "h": 240,
+              "area": 151440
+            }
+          ],
+          "updated_offcut_inventory": [
+            {
+              "id": "SALV-NEW-2-1",
+              "w": 2440,
+              "h": 497,
+              "area": 1212680
+            },
+            {
+              "id": "SALV-NEW-2-2",
+              "w": 1314,
+              "h": 720,
+              "area": 946080
+            },
+            {
+              "id": "SALV-OC-103-1",
+              "w": 357,
+              "h": 500,
+              "area": 178500
+            },
+            {
+              "id": "SALV-NEW-1-5",
               "w": 631,
               "h": 240,
               "area": 151440
@@ -290,8 +326,10 @@
         "fresh_only_baseline": {
           "new_stock_used": 3,
           "cost_usd": 216.0,
-          "utilization_pct": 50.2
+          "utilization_pct": 50.2,
+          "unplaced_count": 0
         },
+        "savings_valid": true,
         "sheets_saved": 1,
         "dollars_saved_usd": 72.0
       }
@@ -469,11 +507,13 @@
               ],
               "salvage": [
                 {
+                  "id": "SALV-NEW-1-1",
                   "w": 2440,
                   "h": 257,
                   "area": 627080
                 },
                 {
+                  "id": "SALV-NEW-1-3",
                   "w": 825,
                   "h": 400,
                   "area": 330000
@@ -486,13 +526,31 @@
           "cost_usd": 95.0,
           "utilization_pct": 66.4,
           "unplaced_count": 0,
+          "unplaced_parts": [],
+          "unused_input_offcuts": [],
           "salvage_offcuts": [
             {
+              "id": "SALV-NEW-1-1",
               "w": 2440,
               "h": 257,
               "area": 627080
             },
             {
+              "id": "SALV-NEW-1-3",
+              "w": 825,
+              "h": 400,
+              "area": 330000
+            }
+          ],
+          "updated_offcut_inventory": [
+            {
+              "id": "SALV-NEW-1-1",
+              "w": 2440,
+              "h": 257,
+              "area": 627080
+            },
+            {
+              "id": "SALV-NEW-1-3",
               "w": 825,
               "h": 400,
               "area": 330000
@@ -502,8 +560,10 @@
         "fresh_only_baseline": {
           "new_stock_used": 2,
           "cost_usd": 190.0,
-          "utilization_pct": 48.0
+          "utilization_pct": 48.0,
+          "unplaced_count": 0
         },
+        "savings_valid": true,
         "sheets_saved": 1,
         "dollars_saved_usd": 95.0
       }
@@ -672,6 +732,7 @@
               ],
               "salvage": [
                 {
+                  "id": "SALV-NEW-1-3",
                   "w": 1214,
                   "h": 327,
                   "area": 396978
@@ -684,8 +745,19 @@
           "cost_usd": 58.0,
           "utilization_pct": 64.8,
           "unplaced_count": 0,
+          "unplaced_parts": [],
+          "unused_input_offcuts": [],
           "salvage_offcuts": [
             {
+              "id": "SALV-NEW-1-3",
+              "w": 1214,
+              "h": 327,
+              "area": 396978
+            }
+          ],
+          "updated_offcut_inventory": [
+            {
+              "id": "SALV-NEW-1-3",
               "w": 1214,
               "h": 327,
               "area": 396978
@@ -695,8 +767,10 @@
         "fresh_only_baseline": {
           "new_stock_used": 2,
           "cost_usd": 116.0,
-          "utilization_pct": 48.9
+          "utilization_pct": 48.9,
+          "unplaced_count": 0
         },
+        "savings_valid": true,
         "sheets_saved": 1,
         "dollars_saved_usd": 58.0
       }
@@ -798,11 +872,13 @@
               ],
               "salvage": [
                 {
+                  "id": "SALV-NEW-1-1",
                   "w": 1636,
                   "h": 376,
                   "area": 615136
                 },
                 {
+                  "id": "SALV-NEW-1-2",
                   "w": 428,
                   "h": 800,
                   "area": 342400
@@ -836,11 +912,13 @@
               ],
               "salvage": [
                 {
+                  "id": "SALV-NEW-2-1",
                   "w": 2440,
                   "h": 416,
                   "area": 1015040
                 },
                 {
+                  "id": "SALV-NEW-2-2",
                   "w": 1232,
                   "h": 800,
                   "area": 985600
@@ -853,23 +931,55 @@
           "cost_usd": 76.0,
           "utilization_pct": 54.5,
           "unplaced_count": 0,
+          "unplaced_parts": [],
+          "unused_input_offcuts": [],
           "salvage_offcuts": [
             {
+              "id": "SALV-NEW-2-1",
               "w": 2440,
               "h": 416,
               "area": 1015040
             },
             {
+              "id": "SALV-NEW-2-2",
               "w": 1232,
               "h": 800,
               "area": 985600
             },
             {
+              "id": "SALV-NEW-1-1",
               "w": 1636,
               "h": 376,
               "area": 615136
             },
             {
+              "id": "SALV-NEW-1-2",
+              "w": 428,
+              "h": 800,
+              "area": 342400
+            }
+          ],
+          "updated_offcut_inventory": [
+            {
+              "id": "SALV-NEW-2-1",
+              "w": 2440,
+              "h": 416,
+              "area": 1015040
+            },
+            {
+              "id": "SALV-NEW-2-2",
+              "w": 1232,
+              "h": 800,
+              "area": 985600
+            },
+            {
+              "id": "SALV-NEW-1-1",
+              "w": 1636,
+              "h": 376,
+              "area": 615136
+            },
+            {
+              "id": "SALV-NEW-1-2",
               "w": 428,
               "h": 800,
               "area": 342400
@@ -879,8 +989,10 @@
         "fresh_only_baseline": {
           "new_stock_used": 2,
           "cost_usd": 76.0,
-          "utilization_pct": 64.0
+          "utilization_pct": 64.0,
+          "unplaced_count": 0
         },
+        "savings_valid": true,
         "sheets_saved": 0,
         "dollars_saved_usd": 0.0
       }

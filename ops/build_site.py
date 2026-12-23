@@ -1,4 +1,4 @@
-"""Build CraftForge (Plan G) zero-token browser-local utility suite with 7/7 SEO/GEO."""
+"""Build CraftForge (07 · #22–#25) hardened zero-token browser-local utility suite with 7/7 SEO/GEO."""
 
 from __future__ import annotations
 
@@ -22,14 +22,15 @@ SHARED_CSS = """
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 header{background:#070c17;border-bottom:1px solid var(--border);padding:14px 20px;position:sticky;top:0;z-index:20}
-.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:1.05rem;color:#fff}
 .nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:0.92rem}
-main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
 .hero{padding:24px;background:linear-gradient(135deg,#064e3b,#0b1120);border:1px solid var(--border);border-radius:14px;margin-bottom:22px}
 .hero h1{margin:0 0 8px;font-size:1.75rem}.hero p{margin:0;color:#cbd5e1}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
 .card h2,.card h3{margin-top:0}
 .muted{color:var(--muted);font-size:0.88rem}
@@ -43,9 +44,47 @@ th,td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical
 th{color:#cbd5e1;font-weight:600}
 .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
 .kpi-box{background:#070c1799;border:1px solid var(--border);border-radius:10px;padding:12px}
-.kpi{font-size:1.6rem;font-weight:700;color:#fff}
-footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.84rem;text-align:center}
+.kpi{font-size:1.55rem;font-weight:700;color:#fff}
+.alert{padding:10px 14px;border-radius:8px;background:#78350f44;border:1px solid var(--warn);color:#fde68a;margin-bottom:12px;font-size:0.88rem}
+.alert.bad{background:#7f1d1d44;border-color:var(--bad);color:#fecaca}
+footer{max-width:1100px;margin:0 auto;padding:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.84rem;text-align:center}
 svg.cut{background:#070c17;border:1px solid var(--border);border-radius:8px;max-width:100%;height:auto;margin:8px 0}
+"""
+
+SHARED_CSV_JS = """
+function parseRFC4180CSV(text) {
+  const rows = [];
+  let row = [], cur = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') { cur += '"'; i++; }
+      else if (ch === '"') { inQuotes = false; }
+      else { cur += ch; }
+    } else {
+      if (ch === '"') { inQuotes = true; }
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\\n' || (ch === '\\r' && next === '\\n')) {
+        if (ch === '\\r') i++;
+        row.push(cur); cur = '';
+        if (row.some(c => c.trim() !== '')) rows.push(row);
+        row = [];
+      } else if (ch === '\\r') {
+        row.push(cur); cur = '';
+        if (row.some(c => c.trim() !== '')) rows.push(row);
+        row = [];
+      } else { cur += ch; }
+    }
+  }
+  row.push(cur);
+  if (row.some(c => c.trim() !== '')) rows.push(row);
+  if (rows.length < 2) return { headers: [], records: [] };
+  const headers = rows[0].map(h => h.trim());
+  const records = rows.slice(1).map(r => {
+    const o = {}; headers.forEach((h, idx) => o[h] = (r[idx] ?? '').trim()); return o;
+  });
+  return { headers, records };
+}
 """
 
 
@@ -67,6 +106,7 @@ def _shell(title: str, desc: str, rel_root: str, body_html: str, extra_js: str =
 <meta property="og:description" content="{desc}" />
 <meta property="og:type" content="website" />
 <style>{SHARED_CSS}</style>
+<script>{SHARED_CSV_JS}</script>
 </head>
 <body>
 <header>
@@ -108,7 +148,6 @@ def build_all() -> dict[str, Any]:
     ):
         (data_out / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Home
     g1_sum = (g1.get("reconciliation") or {}).get("summary") or {}
     g3_qa = g3.get("qa") or {}
     home_body = f"""
@@ -116,68 +155,65 @@ def build_all() -> dict[str, Any]:
   <span class="badge">07 · #22–#25 · Layer-1 Sandbox</span>
   <span class="badge blue">0 LLM Tokens · 100% Browser-Local</span>
   <h1>Deterministic Engineering Utilities With Compounding Memory</h1>
-  <p>Four focused operational tools built for e-commerce reconciliation, indie game localization QA, AI agent dispatch evaluation, and small-shop offcut optimization. Your data never leaves your browser.</p>
+  <p>Four focused operational tools built for e-commerce reconciliation, indie game localization delta/QA, AI agent dispatch evaluation, and small-shop offcut optimization. Your data never leaves your browser.</p>
   <div class="kpi-row">
     <div class="kpi-box"><div class="kpi">{g1_sum.get('payout_count', 0)}</div><div class="muted">#22 Sample Payouts</div></div>
     <div class="kpi-box"><div class="kpi">{g3_qa.get('checks_run', 0)}</div><div class="muted">#23 Deterministic QA Checks</div></div>
     <div class="kpi-box"><div class="kpi">{g4_idx.get('episodes_count', 0)}</div><div class="muted">#24 Dispatch Episodes ({g4_idx.get('hard_instances_count', 0)} hard)</div></div>
-    <div class="kpi-box"><div class="kpi">${g5.get('total_dollars_saved_usd', 0)}</div><div class="muted">#25 Sample Offcut Savings</div></div>
+    <div class="kpi-box"><div class="kpi">${g5.get('total_dollars_saved_usd', 0)}</div><div class="muted">#25 Sample Offcut Savings (Example)</div></div>
   </div>
 </section>
 <div class="grid">
   <div class="card">
     <h3>#22 · LedgerMatch</h3>
-    <p class="muted">Shopify/Stripe payout vs. bank deposit reconciler using exact integer cents, split settlements, and reusable JSON mapping rules.</p>
+    <p class="muted">RFC-4180 CSV payout vs. bank reconciler using exact integer cents, unique row UIDs, duplicate-ref warnings, strict invalid-row rejection & per-currency conservation checks.</p>
     <a class="btn" href="ledgermatch/index.html">Open Reconciler →</a>
   </div>
   <div class="card">
     <h3>#23 · LoreBridge</h3>
-    <p class="muted">Godot CSV / GNU Gettext <code>.po</code> incremental delta extractor plus placeholder, BBCode, glossary & overflow QA.</p>
+    <p class="muted">Deterministic localization delta & QA tool supporting quoted Godot CSV and GNU Gettext <code>.po</code> files (placeholder, BBCode, glossary & overflow checks).</p>
     <a class="btn" href="lorebridge/index.html">Open QA Tool →</a>
   </div>
   <div class="card">
     <h3>#24 · WorldForge</h3>
-    <p class="muted">OpenEnv-compatible virtual field-service dispatch RL/eval arena with hard dynamic instances and baseline scores.</p>
+    <p class="muted">OpenEnv v2 dispatch benchmark separating causal online baselines from offline oracle reference, with net-overtime scoring & rotating hard episodes.</p>
     <a class="btn" href="worldforge/index.html">Explore Benchmark →</a>
   </div>
   <div class="card">
     <h3>#25 · OffcutMind</h3>
-    <p class="muted">2D guillotine nesting prioritizing reusable workshop offcuts first, with live SVG cut plans & inventory JSON export.</p>
+    <p class="muted">Interactive 2D guillotine nesting with custom parts/stock input, offcut JSON import/export preserving unused remnants & live SVG cut diagrams.</p>
     <a class="btn" href="offcutmind/index.html">Open Optimizer →</a>
   </div>
 </div>
-<div class="card">
-  <h3>Open Data & Specs</h3>
-  <p class="muted">
-    <a href="data/sample_reconciliation.json">sample_reconciliation.json</a> ·
-    <a href="data/sample_qa.json">sample_qa.json</a> ·
-    <a href="data/episodes_index.json">episodes_index.json</a> ·
-    <a href="data/sample_episodes.json">sample_episodes.json</a> ·
-    <a href="data/sample_cutplans.json">sample_cutplans.json</a> ·
-    <a href="llms.txt">llms.txt</a>
-  </p>
-</div>
 """
     (DIST_DIR / "index.html").write_text(
-        _shell("CraftForge — Zero-Token Operational Utilities", "Browser-local e-commerce payout reconciliation, Godot localization QA, agent dispatch RL benchmark, and 2D sheet offcut optimizer.", "", home_body),
+        _shell("CraftForge — Zero-Token Operational Utilities", "Browser-local e-commerce payout reconciliation, Godot CSV/.po localization QA, agent dispatch RL benchmark, and interactive 2D offcut optimizer.", "", home_body),
         encoding="utf-8",
     )
 
-    # G1 LedgerMatch
+    # #22 LedgerMatch (Hardened!)
     (DIST_DIR / "ledgermatch").mkdir(exist_ok=True)
     g1_js = f"""
 const SAMPLE = {json.dumps(g1, ensure_ascii=False)};
-const toCents = s => Math.round((parseFloat(String(s||'0').trim()) || 0) * 100);
-const fmt = c => (c<0?'-':'') + Math.floor(Math.abs(c)/100) + '.' + String(Math.abs(c)%100).padStart(2,'0');
-function parseCSV(txt) {{
-  const lines = txt.trim().split(/\\r?\\n/).filter(Boolean);
-  if (lines.length < 2) return [];
-  const hdr = lines[0].split(',').map(s=>s.trim());
-  return lines.slice(1).map(ln => {{
-    const vals = ln.split(',').map(s=>s.trim());
-    const o = {{}}; hdr.forEach((h,i)=>o[h]=vals[i]??''); return o;
-  }});
+const AMT_RE = /^[+-]?(?:\\d+|\\d{{1,3}}(?:,\\d{{3}})+)(?:\\.\\d{{1,2}})?$/;
+const CCY_RE = /^[A-Z]{{3}}$/;
+function parseCentsStrict(val, required) {{
+  const s = String(val ?? '').trim().replace(/^\\$/, '').trim();
+  if (s === '') return required ? null : 0;
+  if (!AMT_RE.test(s)) return null;
+  const num = Number(s.replace(/,/g, ''));
+  return Number.isFinite(num) ? Math.round(num * 100) : null;
 }}
+function fmt(c) {{
+  const sign = c < 0 ? '-' : '';
+  const a = Math.abs(c);
+  return sign + Math.floor(a/100) + '.' + String(a%100).padStart(2,'0');
+}}
+function normCcy(v) {{
+  const s = String(v ?? 'USD').trim().toUpperCase() || 'USD';
+  return CCY_RE.test(s) ? s : null;
+}}
+function validDate(s) {{ return /^\\d{{4}}-\\d{{2}}-\\d{{2}}$/.test(String(s||'').trim().slice(0,10)) && !isNaN(Date.parse(String(s).trim().slice(0,10))); }}
 function loadSample() {{
   document.getElementById('payoutCsv').value = ['payout_id,payout_date,gross,fee,refund,chargeback,adjustment']
     .concat(SAMPLE.sample_payouts.map(r=>`${{r.payout_id}},${{r.payout_date}},${{r.gross}},${{r.fee}},${{r.refund}},${{r.chargeback}},${{r.adjustment}}`)).join('\\n');
@@ -188,67 +224,97 @@ function loadSample() {{
 }}
 let lastDiscrepancies = [];
 function runReconcile() {{
-  const payouts = parseCSV(document.getElementById('payoutCsv').value);
-  const banks = parseCSV(document.getElementById('bankCsv').value);
-  let rules = [];
-  try {{ rules = JSON.parse(document.getElementById('rulesJson').value || '[]'); }} catch {{ rules = []; }}
-  const groups = {{}};
-  payouts.forEach(r => {{
-    const id = r.payout_id || 'PO';
-    if (!groups[id]) groups[id] = {{id, date:r.payout_date, gross:0, fee:0, refund:0, cb:0, adj:0, net:0}};
-    const g=toCents(r.gross), f=toCents(r.fee), rf=toCents(r.refund), cb=toCents(r.chargeback), ad=toCents(r.adjustment);
-    groups[id].gross+=g; groups[id].fee+=f; groups[id].refund+=rf; groups[id].cb+=cb; groups[id].adj+=ad; groups[id].net+=(g-f-rf-cb+ad);
+  const pParsed = parseRFC4180CSV(document.getElementById('payoutCsv').value);
+  const bParsed = parseRFC4180CSV(document.getElementById('bankCsv').value);
+  let rules = []; try {{ rules = JSON.parse(document.getElementById('rulesJson').value || '[]'); }} catch {{ rules = []; }}
+
+  const invalidP = [], invalidB = [], groups = {{}};
+  pParsed.records.forEach((r, idx) => {{
+    const uid = 'payout-row-' + (idx+1);
+    const id = (r.payout_id||'').trim(), dt = (r.payout_date||'').trim().slice(0,10), ccy = normCcy(r.currency);
+    const g=parseCentsStrict(r.gross,true), f=parseCentsStrict(r.fee,false), rf=parseCentsStrict(r.refund,false), cb=parseCentsStrict(r.chargeback,false), ad=parseCentsStrict(r.adjustment,false);
+    const errs = [];
+    if (!id) errs.push('missing_payout_id'); if (!validDate(dt)) errs.push('invalid_date'); if (!ccy) errs.push('invalid_currency');
+    if (g===null||f===null||rf===null||cb===null||ad===null) errs.push('invalid_amount');
+    if (errs.length) {{ invalidP.push({{uid, id, errs}}); return; }}
+    const key = ccy + '|' + id;
+    if (!groups[key]) groups[key] = {{id, ccy, date:dt, net:0}};
+    groups[key].net += (g - f - rf - cb + ad);
   }});
-  const bRows = banks.map((b,i) => {{
+
+  const bRows = [], refCounts = {{}};
+  bParsed.records.forEach((b, idx) => {{
+    const uid = 'bank-row-' + (idx+1);
+    const ref = (b.ref||'').trim(), dt = (b.date||'').trim().slice(0,10), ccy = normCcy(b.currency);
+    const amt = parseCentsStrict(b.amount, true);
+    const errs = [];
+    if (!validDate(dt)) errs.push('invalid_date'); if (!ccy) errs.push('invalid_currency'); if (amt===null) errs.push('invalid_amount');
+    if (errs.length) {{ invalidB.push({{uid, ref, errs}}); return; }}
+    if (ref) refCounts[ref] = (refCounts[ref]||0) + 1;
     const hit = rules.find(x => (b.description||'').toLowerCase().includes(String(x.contains||'').toLowerCase()));
-    return {{ref:b.ref||('B'+i), date:b.date, amt:toCents(b.amount), desc:b.description||'', rule:hit?hit.label:''}};
+    bRows.push({{uid, ref: ref || uid, ccy, date:dt, amt, desc:b.description||'', rule: hit ? hit.label : ''}});
   }});
-  const used = new Set(), matched = [], unPayout = [];
+
+  const dupRefs = Object.entries(refCounts).filter(([,c]) => c > 1);
+  const usedUids = new Set(), matched = [], unPayout = [], ambiguous = [];
+
   Object.values(groups).forEach(pg => {{
-    const exact = bRows.find(b => !used.has(b.ref) && b.amt===pg.net && Math.abs((Date.parse(b.date)-Date.parse(pg.date))/86400000)<=5);
-    if (exact) {{ used.add(exact.ref); matched.push({{type:'exact_1to1', po:pg.id, bank:exact.ref, amt:pg.net, rule:exact.rule}}); return; }}
-    const avail = bRows.filter(b => !used.has(b.ref) && Math.abs((Date.parse(b.date)-Date.parse(pg.date))/86400000)<=5);
-    let pair = null;
-    for (let i=0;i<avail.length;i++) for (let j=i+1;j<avail.length;j++) if (avail[i].amt+avail[j].amt===pg.net) pair=[avail[i],avail[j]];
-    if (pair) {{ used.add(pair[0].ref); used.add(pair[1].ref); matched.push({{type:'split_1to2', po:pg.id, bank:pair[0].ref+'+'+pair[1].ref, amt:pg.net, rule:pair[0].rule||pair[1].rule}}); }}
+    const cands = bRows.filter(b => !usedUids.has(b.uid) && b.ccy===pg.ccy && b.amt===pg.net && Math.abs((Date.parse(b.date)-Date.parse(pg.date))/86400000)<=5);
+    if (cands.length === 1) {{ usedUids.add(cands[0].uid); matched.push({{type:'exact_1to1', ccy:pg.ccy, po:pg.id, bank:cands[0].ref, uid:cands[0].uid, amt:pg.net, rule:cands[0].rule}}); return; }}
+    if (cands.length > 1) {{ ambiguous.push({{reason:'multiple_exact_1to1', po:pg.id, ccy:pg.ccy, amt:pg.net, cands:cands.map(c=>c.uid).join(',')}}); unPayout.push(pg); return; }}
+    const avail = bRows.filter(b => !usedUids.has(b.uid) && b.ccy===pg.ccy && Math.abs((Date.parse(b.date)-Date.parse(pg.date))/86400000)<=5);
+    const pairs = [];
+    for (let i=0;i<avail.length;i++) for (let j=i+1;j<avail.length;j++) if (avail[i].amt+avail[j].amt===pg.net) pairs.push([avail[i],avail[j]]);
+    if (pairs.length === 1) {{ usedUids.add(pairs[0][0].uid); usedUids.add(pairs[0][1].uid); matched.push({{type:'split_1to2', ccy:pg.ccy, po:pg.id, bank:pairs[0][0].ref+'+'+pairs[0][1].ref, uid:pairs[0][0].uid+'+'+pairs[0][1].uid, amt:pg.net, rule:pairs[0][0].rule||pairs[0][1].rule}}); }}
+    else if (pairs.length > 1) {{ ambiguous.push({{reason:'multiple_split_1to2', po:pg.id, ccy:pg.ccy, amt:pg.net, cands:pairs.length+' pairs'}}); unPayout.push(pg); }}
     else unPayout.push(pg);
   }});
-  const remBank = bRows.filter(b => !used.has(b.ref));
+
+  const remBank = bRows.filter(b => !usedUids.has(b.uid));
   const unexplained = remBank.filter(b => !b.rule);
   const classified = remBank.filter(b => b.rule);
+
+  const bankSum = bRows.reduce((s,b)=>s+b.amt, 0);
+  const accountedSum = matched.reduce((s,m)=>s+m.amt, 0) + classified.reduce((s,c)=>s+c.amt, 0) + unexplained.reduce((s,u)=>s+u.amt, 0);
+  const conserved = bankSum === accountedSum;
+
   lastDiscrepancies = [
+    ...invalidP.map(p=>['invalid_payout_row', p.uid, '', '', p.errs.join(';')]),
+    ...invalidB.map(b=>['invalid_bank_row', b.uid, '', '', b.errs.join(';')]),
+    ...ambiguous.map(a=>['ambiguous_review', a.po, '', fmt(a.amt), a.reason+' ('+a.cands+')']),
     ...unPayout.map(p=>['unmatched_payout', p.id, p.date, fmt(p.net), 'missing bank deposit']),
-    ...unexplained.map(b=>['unexplained_bank', b.ref, b.date, fmt(b.amt), b.desc])
+    ...unexplained.map(b=>['unexplained_bank', b.ref+' ('+b.uid+')', b.date, fmt(b.amt), b.desc]),
   ];
-  document.getElementById('outBox').innerHTML = `
+
+  const dupBanner = dupRefs.length ? `<div class="alert">⚠ Duplicate bank reference(s) detected: ${{dupRefs.map(([r,c])=>r+' (×'+c+')').join(', ')}}. All rows preserved separately by row_uid — zero rows dropped.</div>` : '';
+  const invBanner = (invalidP.length||invalidB.length) ? `<div class="alert bad">⛔ Invalid rows rejected (${{invalidP.length}} payout, ${{invalidB.length}} bank). Never coerced to $0.00.</div>` : '';
+  document.getElementById('outBox').innerHTML = dupBanner + invBanner + `
     <div class="kpi-row">
       <div class="kpi-box"><div class="kpi">${{matched.length}}</div><div class="muted">Matched Payouts</div></div>
-      <div class="kpi-box"><div class="kpi">${{unPayout.length}}</div><div class="muted">Unmatched Payouts</div></div>
-      <div class="kpi-box"><div class="kpi">${{classified.length}}</div><div class="muted">Rule-Classified Bank</div></div>
+      <div class="kpi-box"><div class="kpi">${{unPayout.length}}</div><div class="muted">Unmatched / Ambiguous</div></div>
       <div class="kpi-box"><div class="kpi">${{unexplained.length}}</div><div class="muted">Unexplained Bank Items</div></div>
+      <div class="kpi-box"><div class="kpi" style="color:${{conserved?'var(--accent)':'var(--bad)'}}">${{conserved?'OK':'FAIL'}}</div><div class="muted">Cent Conservation</div></div>
     </div>
     <h3 style="margin-top:16px">Matched Settlements</h3>
-    <table><thead><tr><th>Type</th><th>Payout</th><th>Bank Ref</th><th>Amount</th><th>Rule</th></tr></thead>
-    <tbody>${{matched.map(m=>`<tr><td><span class="badge">${{m.type}}</span></td><td>${{m.po}}</td><td>${{m.bank}}</td><td>$${{fmt(m.amt)}}</td><td>${{m.rule||'-'}}</td></tr>`).join('')}}</tbody></table>
-    <h3 style="margin-top:16px">Discrepancies</h3>
+    <table><thead><tr><th>Type</th><th>Currency</th><th>Payout</th><th>Bank Ref (UID)</th><th>Amount</th><th>Rule</th></tr></thead>
+    <tbody>${{matched.map(m=>`<tr><td><span class="badge">${{m.type}}</span></td><td>${{m.ccy}}</td><td>${{m.po}}</td><td>${{m.bank}} <span class="muted">(${{m.uid}})</span></td><td>${{fmt(m.amt)}}</td><td>${{m.rule||'-'}}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No matches.</td></tr>'}}</tbody></table>
+    <h3 style="margin-top:16px">Discrepancies & Pending Review</h3>
     <table><thead><tr><th>Kind</th><th>ID</th><th>Date</th><th>Amount</th><th>Detail</th></tr></thead>
-    <tbody>${{lastDiscrepancies.length?lastDiscrepancies.map(d=>`<tr><td><span class="badge bad">${{d[0]}}</span></td><td>${{d[1]}}</td><td>${{d[2]}}</td><td>$${{d[3]}}</td><td>${{d[4]}}</td></tr>`).join(''):'<tr><td colspan="5" class="muted">Zero discrepancies.</td></tr>'}}</tbody></table>`;
+    <tbody>${{lastDiscrepancies.length?lastDiscrepancies.map(d=>`<tr><td><span class="badge bad">${{d[0]}}</span></td><td>${{d[1]}}</td><td>${{d[2]}}</td><td>${{d[3]}}</td><td>${{d[4]}}</td></tr>`).join(''):'<tr><td colspan="5" class="muted">Zero discrepancies.</td></tr>'}}</tbody></table>`;
 }}
 function exportRules() {{
-  const blob = new Blob([document.getElementById('rulesJson').value], {{type:'application/json'}});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ledgermatch_rules.json'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([document.getElementById('rulesJson').value],{{type:'application/json'}})); a.download='ledgermatch_rules.json'; a.click();
 }}
 function exportDisc() {{
   const csv = ['kind,id,date,amount,detail'].concat(lastDiscrepancies.map(r=>r.map(x=>`"${{String(x).replace(/"/g,'""')}}"`).join(','))).join('\\n');
-  const blob = new Blob([csv], {{type:'text/csv'}});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ledgermatch_discrepancies.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{{type:'text/csv'}})); a.download='ledgermatch_discrepancies.csv'; a.click();
 }}
 document.addEventListener('DOMContentLoaded', loadSample);
 """
     g1_body = """
 <div class="hero">
   <h1>#22 · LedgerMatch — Browser-Local Payout Reconciler</h1>
-  <p>Exact integer-cent reconciliation between Shopify/Stripe payout CSVs and bank deposits. Data stays 100% in your browser. <em>Not CPA, tax, or accounting advice.</em></p>
+  <p>Exact integer-cent reconciliation with RFC-4180 CSV parsing, unique internal row UIDs, strict invalid-amount rejection, duplicate-ref warnings & conservation check. <em>Not CPA, tax, or accounting advice.</em></p>
 </div>
 <div class="card">
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
@@ -266,26 +332,14 @@ document.addEventListener('DOMContentLoaded', loadSample);
 <div class="card" id="outBox"></div>
 """
     (DIST_DIR / "ledgermatch" / "index.html").write_text(
-        _shell("G1 LedgerMatch — CraftForge", "100% browser-local Shopify and Stripe payout vs. bank reconciliation engine with exact integer-cent math.", "../", g1_body, g1_js),
+        _shell("#22 LedgerMatch — CraftForge", "Hardened browser-local Shopify/Stripe payout reconciler with unique row UIDs and exact cent conservation.", "../", g1_body, g1_js),
         encoding="utf-8",
     )
 
-    # G3 LoreBridge
+    # #23 LoreBridge (RFC-4180 CSV + GNU Gettext .po!)
     (DIST_DIR / "lorebridge").mkdir(exist_ok=True)
     g3_js = f"""
 const SAMPLE = {json.dumps(g3, ensure_ascii=False)};
-function parseCSV(txt) {{
-  const lines = txt.trim().split(/\\r?\\n/).filter(Boolean);
-  if (lines.length < 2) return {{}};
-  const hdr = lines[0].split(',').map(s=>s.trim());
-  const out = {{}};
-  lines.slice(1).forEach(ln => {{
-    const vals = ln.split(',');
-    const k = (vals[0]||'').trim(); if (!k) return;
-    out[k] = {{}}; hdr.slice(1).forEach((h,i)=>out[k][h]=(vals[i+1]||''));
-  }});
-  return out;
-}}
 const PH_RE = /(%(?:\\d+\\$)?[+\\- 0#]*\\d*(?:\\.\\d+)?[sdifuxX]|\\{{[A-Za-z0-9_.:-]+\\}})/g;
 function phSig(s) {{ return ((s||'').match(PH_RE)||[]).sort().join('|'); }}
 function bbOk(s) {{
@@ -296,16 +350,55 @@ function bbOk(s) {{
   }}
   return st.length===0;
 }}
+function parsePO(text) {{
+  const out = {{}}; let cid = [], cstr = [], mode = null;
+  const unq = s => {{ s = s.trim(); return (s.startsWith('"') && s.endsWith('"')) ? s.slice(1,-1).replace(/\\\\n/g,'\\n').replace(/\\\\"/g,'"') : s; }};
+  const flush = () => {{ if (cid.length) {{ const k = cid.join(''); if (k) out[k] = {{en: k, target: cstr.join('')}}; }} }};
+  text.split(/\\r?\\n/).forEach(raw => {{
+    const ln = raw.trim(); if (!ln || ln.startsWith('#')) return;
+    if (ln.startsWith('msgid ')) {{ flush(); cid=[unq(ln.slice(6))]; cstr=[]; mode='id'; }}
+    else if (ln.startsWith('msgstr ')) {{ cstr=[unq(ln.slice(7))]; mode='str'; }}
+    else if (ln.startsWith('"') && mode==='id') cid.push(unq(ln));
+    else if (ln.startsWith('"') && mode==='str') cstr.push(unq(ln));
+  }});
+  flush();
+  return out;
+}}
+function parseCatalog(text, fmt) {{
+  if (fmt === 'po') return parsePO(text);
+  const parsed = parseRFC4180CSV(text);
+  const out = {{}};
+  if (!parsed.headers.length) return out;
+  const keyCol = parsed.headers[0];
+  parsed.records.forEach(r => {{
+    const k = (r[keyCol]||'').trim(); if (!k) return;
+    out[k] = {{}}; parsed.headers.slice(1).forEach(h => out[k][h] = r[h] || '');
+  }});
+  return out;
+}}
 let lastDeltaRows = [];
+function switchFmt() {{
+  const fmt = document.getElementById('fmtSel').value;
+  if (fmt === 'po') {{
+    document.getElementById('baseCsv').value = 'msgid "Hello, %s"\\nmsgstr "你好 %s"\\n';
+    document.getElementById('updCsv').value = 'msgid "Hello, %s"\\nmsgstr "你好 %s"\\n\\nmsgid "Score: {{pts}}"\\nmsgstr "得分："\\n';
+  }} else {{
+    document.getElementById('baseCsv').value = SAMPLE.base_csv.trim();
+    document.getElementById('updCsv').value = SAMPLE.updated_csv.trim();
+  }}
+  runQA();
+}}
 function loadSample() {{
+  document.getElementById('fmtSel').value = 'csv';
   document.getElementById('baseCsv').value = SAMPLE.base_csv.trim();
   document.getElementById('updCsv').value = SAMPLE.updated_csv.trim();
   document.getElementById('glossJson').value = JSON.stringify(SAMPLE.glossary, null, 2);
   runQA();
 }}
 function runQA() {{
-  const base = parseCSV(document.getElementById('baseCsv').value);
-  const upd = parseCSV(document.getElementById('updCsv').value);
+  const fmt = document.getElementById('fmtSel').value;
+  const base = parseCatalog(document.getElementById('baseCsv').value, fmt);
+  const upd = parseCatalog(document.getElementById('updCsv').value, fmt);
   let gloss = {{}}; try {{ gloss = JSON.parse(document.getElementById('glossJson').value||'{{}}'); }} catch {{ gloss={{}}; }}
   const added=[], changed=[];
   Object.keys(upd).forEach(k => {{
@@ -332,13 +425,13 @@ function runQA() {{
   }});
   document.getElementById('qaOut').innerHTML = `
     <div class="kpi-row">
-      <div class="kpi-box"><div class="kpi">${{Object.keys(upd).length}}</div><div class="muted">Keys Scanned</div></div>
+      <div class="kpi-box"><div class="kpi">${{Object.keys(upd).length}}</div><div class="muted">Keys Scanned (${{fmt.toUpperCase()}})</div></div>
       <div class="kpi-box"><div class="kpi">${{added.length}} / ${{changed.length}}</div><div class="muted">Delta (Added / Changed)</div></div>
       <div class="kpi-box"><div class="kpi">${{issues.length}}</div><div class="muted">QA Issues Found</div></div>
     </div>
     <h3 style="margin-top:16px">Issues Table</h3>
     <table><thead><tr><th>Severity</th><th>Key</th><th>Lang</th><th>Check</th><th>Detail</th></tr></thead>
-    <tbody>${{issues.map(i=>`<tr><td><span class="badge ${{i.sev==='critical'||i.sev==='high'?'bad':'warn'}}">${{i.sev}}</span></td><td>${{i.k}}</td><td>${{i.lg}}</td><td>${{i.chk}}</td><td>${{i.d}}</td></tr>`).join('')}}</tbody></table>`;
+    <tbody>${{issues.map(i=>`<tr><td><span class="badge ${{i.sev==='critical'||i.sev==='high'?'bad':'warn'}}">${{i.sev}}</span></td><td>${{i.k}}</td><td>${{i.lg}}</td><td>${{i.chk}}</td><td>${{i.d}}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Zero QA issues.</td></tr>'}}</tbody></table>`;
 }}
 function exportDelta() {{
   const csv = ['status,key,en'].concat(lastDeltaRows.map(r=>r.map(x=>`"${{String(x).replace(/"/g,'""')}}"`).join(','))).join('\\n');
@@ -348,71 +441,80 @@ document.addEventListener('DOMContentLoaded', loadSample);
 """
     g3_body = """
 <div class="hero">
-  <h1>#23 · LoreBridge — Indie Game Localization Delta & QA</h1>
-  <p>Browser-local Godot CSV incremental delta extractor, placeholder crash guard, BBCode tag checker, glossary validator, and UI overflow detector.</p>
+  <h1>#23 · LoreBridge — Deterministic Localization Delta & QA</h1>
+  <p>Supports RFC-4180 quoted Godot CSV & GNU Gettext <code>.po</code> files locally. Note: QA & delta extraction only (no auto-translation or server-side translation memory).</p>
 </div>
 <div class="card">
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+    <select id="fmtSel" style="max-width:200px" onchange="switchFmt()"><option value="csv">Godot CSV (RFC-4180)</option><option value="po">GNU Gettext .po</option></select>
     <button class="btn" onclick="runQA()">Run QA & Delta</button>
-    <button class="btn sec" onclick="loadSample()">Load Godot Sample</button>
+    <button class="btn sec" onclick="loadSample()">Load Sample</button>
     <button class="btn sec" onclick="exportDelta()">Export Delta CSV</button>
   </div>
   <div class="grid2">
-    <div><label class="muted">Base Godot CSV</label><textarea id="baseCsv" rows="7"></textarea></div>
-    <div><label class="muted">Updated Godot CSV</label><textarea id="updCsv" rows="7"></textarea></div>
+    <div><label class="muted">Base Catalog</label><textarea id="baseCsv" rows="7"></textarea></div>
+    <div><label class="muted">Updated Catalog</label><textarea id="updCsv" rows="7"></textarea></div>
   </div>
   <div style="margin-top:12px"><label class="muted">Glossary Termbase (JSON)</label><textarea id="glossJson" rows="4"></textarea></div>
 </div>
 <div class="card" id="qaOut"></div>
 """
     (DIST_DIR / "lorebridge" / "index.html").write_text(
-        _shell("G3 LoreBridge — CraftForge", "Godot CSV incremental localization delta extractor and deterministic QA checker for indie games.", "../", g3_body, g3_js),
+        _shell("#23 LoreBridge — CraftForge", "RFC-4180 Godot CSV and GNU Gettext .po localization delta extractor and deterministic QA checker.", "../", g3_body, g3_js),
         encoding="utf-8",
     )
 
-    # G4 WorldForge
+    # #24 WorldForge (v2: net overtime, causal online vs offline oracle, rotating pack!)
     (DIST_DIR / "worldforge").mkdir(exist_ok=True)
     g4_js = f"""
 const IDX = {json.dumps(g4_idx, ensure_ascii=False)};
 function renderWF() {{
   const eps = IDX.episodes || [];
-  document.getElementById('wfRows').innerHTML = eps.map(e => `<tr>
-    <td><strong>${{e.episode_id}}</strong><br/><span class="muted">${{e.tech_count}} techs (${{e.absent_techs}} absent) · ${{e.order_count}} jobs</span></td>
-    <td><span class="badge ${{e.is_hard_instance?'bad':'blue'}}">${{e.is_hard_instance?'HARD':'standard'}}</span></td>
-    <td>${{e.greedy_nearest.reward}}<br/><span class="muted">SLA breach: ${{Math.round(e.greedy_nearest.sla_breach_rate*100)}}%</span></td>
-    <td>${{e.priority_sla_first.reward}}<br/><span class="muted">SLA breach: ${{Math.round(e.priority_sla_first.sla_breach_rate*100)}}%</span></td>
-  </tr>`).join('');
+  document.getElementById('wfRows').innerHTML = eps.map(e => {{
+    const on = e.online_urgent_nearest || e.priority_sla_first;
+    const off = e.offline_priority_sla_oracle || e.priority_sla_first;
+    return `<tr>
+      <td><strong>${{e.episode_id}}</strong><br/><span class="muted">${{e.tech_count}} techs (${{e.absent_techs}} absent) · ${{e.order_count}} jobs · OT=${{on.total_overtime_min}}m</span></td>
+      <td><span class="badge ${{e.is_hard_instance?'bad':'blue'}}">${{e.is_hard_instance?'HARD':'standard'}}</span></td>
+      <td>${{e.greedy_nearest.reward}}<br/><span class="muted">SLA: ${{Math.round(e.greedy_nearest.sla_breach_rate*100)}}%</span></td>
+      <td>${{on.reward}}<br/><span class="muted">SLA: ${{Math.round(on.sla_breach_rate*100)}}%</span></td>
+      <td>${{off.reward}}<br/><span class="muted">SLA: ${{Math.round(off.sla_breach_rate*100)}}% (offline)</span></td>
+    </tr>`;
+  }}).join('');
 }}
 document.addEventListener('DOMContentLoaded', renderWF);
 """
     g4_body = f"""
 <div class="hero">
-  <h1>#24 · WorldForge — Agent Dispatch Benchmark Arena</h1>
-  <p>Deterministic, OpenEnv-compatible virtual field-service dispatch simulator. Rolling 60-episode cap, zero LLM tokens burned nightly.</p>
+  <h1>#24 · WorldForge — Agent Dispatch Benchmark Arena (v{g4_idx.get('generator_version', '2.0')})</h1>
+  <p>Deterministic virtual field-service dispatch simulator with net-overtime scoring, causal online vs. offline-oracle baselines, interactive Python <code>DispatchEnv</code>, and rotating hard episodes.</p>
   <div class="kpi-row">
     <div class="kpi-box"><div class="kpi">{g4_idx.get('episodes_count', 0)} / {g4_idx.get('archive_cap', 60)}</div><div class="muted">Episodes Archived</div></div>
     <div class="kpi-box"><div class="kpi">{g4_idx.get('hard_instances_count', 0)}</div><div class="muted">Hard Failure Instances</div></div>
+    <div class="kpi-box"><div class="kpi">{len(g4_pack.get('fixed_baseline_episodes', []))} + {len(g4_pack.get('rotating_hard_episodes', []))}</div><div class="muted">Fixed + Rotating Pack</div></div>
   </div>
   <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-    <a class="btn" href="../data/sample_episodes.json" download>Download OpenEnv Sample Pack (JSON)</a>
+    <a class="btn" href="../data/sample_episodes.json" download>Download v2 Pack (Fixed + Rotating JSON)</a>
     <a class="btn sec" href="../data/episodes_index.json" download>Download Full Benchmark Index</a>
   </div>
 </div>
 <div class="card">
-  <table><thead><tr><th>Episode</th><th>Class</th><th>Greedy Nearest Baseline</th><th>Priority SLA Baseline</th></tr></thead><tbody id="wfRows"></tbody></table>
+  <table><thead><tr><th>Episode</th><th>Class</th><th>Greedy Nearest</th><th>Online Urgent (Causal)</th><th>Offline SLA Oracle</th></tr></thead><tbody id="wfRows"></tbody></table>
 </div>
 """
     (DIST_DIR / "worldforge" / "index.html").write_text(
-        _shell("G4 WorldForge — CraftForge", "OpenEnv-compatible deterministic field-service dispatch benchmark archive for AI agents.", "../", g4_body, g4_js),
+        _shell("#24 WorldForge — CraftForge", "OpenEnv v2 deterministic dispatch benchmark archive with net-overtime scoring and causal online baselines.", "../", g4_body, g4_js),
         encoding="utf-8",
     )
 
-    # G5 OffcutMind
+    # #25 OffcutMind (Full interactive custom input + round-trip offcut inventory!)
     (DIST_DIR / "offcutmind").mkdir(exist_ok=True)
     g5_js = f"""
 const SAMPLE = {json.dumps(g5, ensure_ascii=False)};
 const COLORS = ['#0ea5e9','#10b981','#f59e0b','#8b5cf6','#ec4899','#14b8a6'];
-function packOne(sw, sh, kerf, rem) {{
+let lastInventory = [];
+
+function packOne(sw, sh, kerf, rem, sheetId) {{
   const free = [[0,0,sw,sh]], placed = [], un = [];
   rem.forEach(p => {{
     let best = null;
@@ -421,100 +523,183 @@ function packOne(sw, sh, kerf, rem) {{
       opts.forEach(([rot,cw,ch]) => {{
         if (cw<=rw && ch<=rh) {{
           const cand = [rw*rh-cw*ch, ry, rx, ri, cw, ch, rot];
-          if (!best || cand[0]<best[0]) best = cand;
+          if (!best || cand[0]<best[0] || (cand[0]===best[0] && cand[1]<best[1])) best = cand;
         }}
       }});
     }});
     if (!best) {{ un.push(p); return; }}
     const [,,,ri,cw,ch,rot] = best;
     const [rx,ry,rw,rh] = free.splice(ri,1)[0];
-    placed.push({{label:p.label, x:rx, y:ry, w:cw, h:ch, rot}});
+    placed.push({{label:p.label, order_id:p.order_id, x:rx, y:ry, w:cw, h:ch, rot}});
     if (rw-cw-kerf>=50) free.push([rx+cw+kerf, ry, rw-cw-kerf, ch]);
     if (rh-ch-kerf>=50) free.push([rx, ry+ch+kerf, rw, rh-ch-kerf]);
   }});
-  const salvage = free.filter(f=>f[2]>=200&&f[3]>=200).map(f=>({{w:f[2],h:f[3]}}));
+  const salvage = free.filter(f=>f[2]>=200&&f[3]>=200).map((f,i)=>({{id:`SALV-${{sheetId}}-${{i+1}}`, w:f[2], h:f[3], area:f[2]*f[3]}}));
   return {{placed, salvage, un}};
 }}
-function renderScenario(sc) {{
-  const out = document.getElementById('cutOut');
-  const p = sc.plan;
-  const wo = p.with_offcuts;
-  const svgs = wo.sheets.map(sh => {{
-    const scale = 680 / Math.max(sh.w, 1200);
-    const W = Math.round(sh.w * scale), H = Math.round(sh.h * scale);
-    const rects = sh.placements.map((pl, idx) => {{
+
+function runPackMode(parts, offcuts, sw, sh, cost, kerf, useOffcuts) {{
+  const exp = [];
+  parts.forEach(p => {{
+    const q = Math.max(1, parseInt(p.qty||1,10));
+    for (let i=0;i<q;i++) exp.push({{label: q>1?`${{p.label}}#${{i+1}}`:p.label, order_id:p.order_id||'ORD-1', w:parseInt(p.w,10), h:parseInt(p.h,10), allow_rotate: p.allow_rotate!==false}});
+  }});
+  exp.sort((a,b)=>(b.w*b.h)-(a.w*a.h));
+  let rem = exp, sheets = [], unused = [], newSalv = [], newStock = 0, ocUsed = 0;
+  if (useOffcuts) {{
+    [...offcuts].sort((a,b)=>(a.w*a.h)-(b.w*b.h)).forEach((oc,idx) => {{
+      const oid = oc.id || `OC-AUTO-${{idx+1}}`, ow = parseInt(oc.w,10), oh = parseInt(oc.h,10);
+      if (!ow||!oh) return;
+      if (!rem.length) {{ unused.push({{id:oid,w:ow,h:oh,area:ow*oh}}); return; }}
+      const res = packOne(ow, oh, kerf, rem, oid);
+      if (res.placed.length) {{ ocUsed++; sheets.push({{sheet_id:oid,source:'offcut',w:ow,h:oh,placements:res.placed}}); newSalv.push(...res.salvage); rem=res.un; }}
+      else unused.push({{id:oid,w:ow,h:oh,area:ow*oh}});
+    }});
+  }}
+  let guard=0;
+  while (rem.length && guard++<100) {{
+    const sid = `NEW-${{newStock+1}}`;
+    const res = packOne(sw, sh, kerf, rem, sid);
+    if (!res.placed.length) break;
+    newStock++; sheets.push({{sheet_id:sid,source:'new_stock',w:sw,h:sh,placements:res.placed}});
+    newSalv.push(...res.salvage); rem = res.un;
+  }}
+  const partArea = sheets.reduce((s,sh)=>s+sh.placements.reduce((a,p)=>a+p.w*p.h,0),0);
+  const sheetArea = sheets.reduce((s,sh)=>s+sh.w*sh.h,0);
+  return {{sheets, ocUsed, newStock, costUsd:newStock*cost, util: sheetArea?Math.round(partArea/sheetArea*1000)/10:0, unplaced:rem, inv:[...unused,...newSalv]}};
+}}
+
+function runCustom() {{
+  const sw = parseInt(document.getElementById('stockW').value,10) || 2440;
+  const sh = parseInt(document.getElementById('stockH').value,10) || 1220;
+  const cost = parseFloat(document.getElementById('stockCost').value) || 70;
+  const kerf = parseInt(document.getElementById('kerfMm').value,10) || 3;
+  const parsed = parseRFC4180CSV(document.getElementById('partsCsv').value);
+  const parts = parsed.records.map(r => ({{label:r.label||'Part', order_id:r.order_id||'ORD-1', w:parseInt(r.w,10), h:parseInt(r.h,10), qty:parseInt(r.qty||'1',10), allow_rotate: String(r.allow_rotate||'true').toLowerCase()!=='false'}})).filter(p=>p.w>0&&p.h>0);
+  let offcuts = [];
+  try {{
+    const raw = JSON.parse(document.getElementById('offcutsJson').value || '[]');
+    offcuts = Array.isArray(raw) ? raw : (raw.updated_offcut_inventory || raw.salvage_offcuts || []);
+  }} catch {{ offcuts = []; }}
+
+  const wo = runPackMode(parts, offcuts, sw, sh, cost, kerf, true);
+  const fresh = runPackMode(parts, [], sw, sh, cost, kerf, false);
+  const valid = wo.unplaced.length === 0 && fresh.unplaced.length === 0;
+  const saved = valid ? Math.round((fresh.costUsd - wo.costUsd)*100)/100 : null;
+  lastInventory = wo.inv;
+
+  const svgs = wo.sheets.map(s => {{
+    const scale = 680 / Math.max(s.w, 1200);
+    const W = Math.round(s.w * scale), H = Math.round(s.h * scale);
+    const rects = s.placements.map((pl, idx) => {{
       const x=pl.x*scale, y=pl.y*scale, w=pl.w*scale, h=pl.h*scale, c=COLORS[idx%COLORS.length];
       return `<rect x="${{x}}" y="${{y}}" width="${{w}}" height="${{h}}" fill="${{c}}55" stroke="${{c}}" stroke-width="1.5"/>` +
              (w>48&&h>22 ? `<text x="${{x+5}}" y="${{y+15}}" fill="#f8fafc" font-size="11">${{pl.label}}</text>` : '');
     }}).join('');
-    return `<div><div class="muted"><span class="badge ${{sh.source==='offcut'?'':'blue'}}">${{sh.source}}</span> <strong>${{sh.sheet_id}}</strong> (${{sh.w}}×${{sh.h}} mm) — ${{sh.placements.length}} parts</div>
+    return `<div><div class="muted"><span class="badge ${{s.source==='offcut'?'':'blue'}}">${{s.source}}</span> <strong>${{s.sheet_id}}</strong> (${{s.w}}×${{s.h}} mm) — ${{s.placements.length}} parts</div>
       <svg class="cut" viewBox="0 0 ${{W}} ${{H}}" width="${{W}}" height="${{H}}"><rect x="0" y="0" width="${{W}}" height="${{H}}" fill="#0f172a" stroke="#475569"/>${{rects}}</svg></div>`;
   }}).join('');
-  out.innerHTML = `<div class="kpi-row">
-    <div class="kpi-box"><div class="kpi">${{wo.offcuts_used}}</div><div class="muted">Offcuts Reused</div></div>
-    <div class="kpi-box"><div class="kpi">${{wo.new_stock_used}} vs ${{p.fresh_only_baseline.new_stock_used}}</div><div class="muted">New Sheets (vs Baseline)</div></div>
-    <div class="kpi-box"><div class="kpi">${{wo.utilization_pct}}%</div><div class="muted">Utilization</div></div>
-    <div class="kpi-box"><div class="kpi" style="color:var(--accent)">$${{p.dollars_saved_usd}}</div><div class="muted">Savings vs Fresh-Only</div></div>
-  </div><div style="margin-top:16px">${{svgs}}</div>`;
+  const warn = !valid ? `<div class="alert bad">⚠ ${{wo.unplaced.length}} part(s) did not fit on any sheet. Savings hidden to avoid misleading totals.</div>` : '';
+  document.getElementById('cutOut').innerHTML = warn + `<div class="kpi-row">
+    <div class="kpi-box"><div class="kpi">${{wo.ocUsed}}</div><div class="muted">Offcuts Reused</div></div>
+    <div class="kpi-box"><div class="kpi">${{wo.newStock}} vs ${{fresh.newStock}}</div><div class="muted">New Sheets (vs Baseline)</div></div>
+    <div class="kpi-box"><div class="kpi">${{wo.util}}%</div><div class="muted">Utilization</div></div>
+    <div class="kpi-box"><div class="kpi" style="color:var(--accent)">${{valid?'$'+saved:'N/A'}}</div><div class="muted">Savings vs Fresh-Only</div></div>
+  </div><p class="muted" style="margin-top:10px">Updated inventory ready to export: <strong>${{wo.inv.length}}</strong> reusable piece(s) (unused inputs preserved + new salvage with IDs).</p><div>${{svgs}}</div>`;
 }}
-function exportOffcuts() {{
+
+function loadPreset() {{
   const idx = parseInt(document.getElementById('scSelect').value || '0', 10);
   const sc = SAMPLE.scenarios[idx];
-  const data = {{exported_from: sc.id, salvage_offcuts: sc.plan.with_offcuts.salvage_offcuts}};
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{{type:'application/json'}})); a.download='offcut_inventory.json'; a.click();
+  document.getElementById('stockW').value = sc.input.stock_w;
+  document.getElementById('stockH').value = sc.input.stock_h;
+  document.getElementById('stockCost').value = sc.input.stock_cost_usd;
+  document.getElementById('kerfMm').value = sc.input.kerf;
+  document.getElementById('partsCsv').value = ['label,order_id,w,h,qty,allow_rotate']
+    .concat(sc.input.parts.map(p=>`${{p.label}},${{p.order_id}},${{p.w}},${{p.h}},${{p.qty}},${{p.allow_rotate!==false}}`)).join('\\n');
+  document.getElementById('offcutsJson').value = JSON.stringify(sc.input.offcuts, null, 2);
+  runCustom();
 }}
+
+function applyUpdatedToInput() {{
+  document.getElementById('offcutsJson').value = JSON.stringify(lastInventory, null, 2);
+}}
+
+function exportOffcuts() {{
+  const data = {{schema_version: 'offcut-inventory-v2', updated_offcut_inventory: lastInventory}};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{{type:'application/json'}})); a.download='offcut_inventory_v2.json'; a.click();
+}}
+
+function importOffcuts(ev) {{
+  const file = ev.target.files?.[0]; if (!file) return;
+  file.text().then(txt => {{
+    try {{
+      const obj = JSON.parse(txt);
+      const arr = Array.isArray(obj) ? obj : (obj.updated_offcut_inventory || obj.salvage_offcuts || []);
+      document.getElementById('offcutsJson').value = JSON.stringify(arr, null, 2);
+      runCustom();
+    }} catch {{ alert('Invalid JSON file.'); }}
+  }});
+}}
+
 function init() {{
   const sel = document.getElementById('scSelect');
-  sel.innerHTML = SAMPLE.scenarios.map((s,i)=>`<option value="${{i}}">${{s.name}} (saved $${{s.plan.dollars_saved_usd}})</option>`).join('');
-  sel.onchange = () => renderScenario(SAMPLE.scenarios[parseInt(sel.value,10)]);
-  renderScenario(SAMPLE.scenarios[0]);
+  sel.innerHTML = SAMPLE.scenarios.map((s,i)=>`<option value="${{i}}">${{s.name}}</option>`).join('');
+  sel.onchange = loadPreset;
+  loadPreset();
 }}
 document.addEventListener('DOMContentLoaded', init);
 """
     g5_body = """
 <div class="hero">
-  <h1>#25 · OffcutMind — 2D Sheet Nesting & Offcut Optimizer</h1>
-  <p>Cross-order guillotine cutting prioritizing existing workshop offcuts before opening new stock sheets. Live SVG cut plans & persistent inventory JSON.</p>
+  <h1>#25 · OffcutMind — Interactive 2D Sheet Nesting & Offcut Inventory</h1>
+  <p>Enter your own stock sheets, multi-order parts CSV, and workshop offcuts. Export updated inventory after Order A (with unique IDs + unused inputs preserved) and import directly for Order B.</p>
 </div>
 <div class="card">
-  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-    <select id="scSelect" style="max-width:420px"></select>
-    <button class="btn sec" onclick="exportOffcuts()">Export Salvage Offcuts JSON</button>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+    <select id="scSelect" style="max-width:340px"></select>
+    <button class="btn" onclick="runCustom()">Run Optimizer</button>
+    <button class="btn sec" onclick="applyUpdatedToInput()">Feed Output Inventory → Input</button>
+    <button class="btn sec" onclick="exportOffcuts()">Export Inventory JSON</button>
+    <label class="btn sec" style="cursor:pointer">Import JSON<input type="file" accept=".json" style="display:none" onchange="importOffcuts(event)"/></label>
+  </div>
+  <div class="grid4" style="margin-bottom:12px">
+    <div><label class="muted">Stock W (mm)</label><input id="stockW" type="number"/></div>
+    <div><label class="muted">Stock H (mm)</label><input id="stockH" type="number"/></div>
+    <div><label class="muted">Sheet Cost ($)</label><input id="stockCost" type="number" step="0.1"/></div>
+    <div><label class="muted">Blade Kerf (mm)</label><input id="kerfMm" type="number"/></div>
+  </div>
+  <div class="grid2">
+    <div><label class="muted">Parts CSV (label,order_id,w,h,qty,allow_rotate)</label><textarea id="partsCsv" rows="8"></textarea></div>
+    <div><label class="muted">Workshop Offcut Inventory JSON (supports import/export)</label><textarea id="offcutsJson" rows="8"></textarea></div>
   </div>
 </div>
 <div class="card" id="cutOut"></div>
 """
     (DIST_DIR / "offcutmind" / "index.html").write_text(
-        _shell("G5 OffcutMind — CraftForge", "2D guillotine sheet cutting optimizer prioritizing reusable workshop offcuts with live SVG diagrams.", "../", g5_body, g5_js),
+        _shell("#25 OffcutMind — CraftForge", "Interactive 2D guillotine sheet cutting optimizer with custom orders and round-trip offcut inventory JSON.", "../", g5_body, g5_js),
         encoding="utf-8",
     )
 
-    # SEO / GEO files (7/7)
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    (DIST_DIR / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n",
-        encoding="utf-8",
-    )
+    (DIST_DIR / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
     (DIST_DIR / "llms.txt").write_text(
         f"""# CraftForge (07 · #22–#25 · Layer-1 Sandbox)
 > Four zero-token, deterministic, browser-local operational utilities & open eval benchmarks.
 
 - Home: {BASE_URL}/
-- G1 LedgerMatch: {BASE_URL}/ledgermatch/
-- G3 LoreBridge: {BASE_URL}/lorebridge/
-- G4 WorldForge: {BASE_URL}/worldforge/
-- G5 OffcutMind: {BASE_URL}/offcutmind/
-- OpenEnv Sample Pack: {BASE_URL}/data/sample_episodes.json
+- #22 LedgerMatch: {BASE_URL}/ledgermatch/
+- #23 LoreBridge: {BASE_URL}/lorebridge/
+- #24 WorldForge (v2): {BASE_URL}/worldforge/
+- #25 OffcutMind: {BASE_URL}/offcutmind/
+- OpenEnv Pack JSON: {BASE_URL}/data/sample_episodes.json
 """,
         encoding="utf-8",
     )
     pages = ["/", "/ledgermatch/", "/lorebridge/", "/worldforge/", "/offcutmind/"]
     urls_xml = "\n".join(f"  <url><loc>{BASE_URL}{p}</loc><lastmod>{today}</lastmod></url>" for p in pages)
-    (DIST_DIR / "sitemap.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls_xml}\n</urlset>\n',
-        encoding="utf-8",
-    )
+    (DIST_DIR / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls_xml}\n</urlset>\n', encoding="utf-8")
     (DIST_DIR / "feed.xml").write_text(
         f"""<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
@@ -523,11 +708,11 @@ document.addEventListener('DOMContentLoaded', init);
   <updated>{now_iso}</updated>
   <link href="{BASE_URL}/" />
   <entry>
-    <title>CraftForge 07 (#22–#25) Utilities & WorldForge Benchmark Updated</title>
+    <title>CraftForge 07 (#22–#25) Hardened Release</title>
     <id>{BASE_URL}/#update-{today}</id>
     <updated>{now_iso}</updated>
     <link href="{BASE_URL}/worldforge/" />
-    <summary>G1 ({g1_sum.get('payout_count',0)} payouts), G3 ({g3_qa.get('checks_run',0)} QA checks), G4 ({g4_idx.get('episodes_count',0)} dispatch episodes), G5 (${g5.get('total_dollars_saved_usd',0)} offcut savings).</summary>
+    <summary>Zero-leak #22 reconciler, RFC-4180 CSV/.po #23 QA, OpenEnv v2 #24 net-overtime benchmark, interactive #25 offcut round-trip.</summary>
   </entry>
 </feed>
 """,
