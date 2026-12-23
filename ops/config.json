@@ -1,0 +1,26 @@
+{
+  "project_name": "CraftForge",
+  "project_root": ".",
+  "schedule": {
+    "timezone": "Asia/Shanghai",
+    "start_time": "01:00",
+    "hard_stop_time": "03:15",
+    "enforce_window_range": ["00:45", "03:30"],
+    "max_total_runtime_seconds": 900
+  },
+  "limits": {
+    "max_retries": 2,
+    "step_timeouts_seconds": {
+      "g1_collect": 60,
+      "g1_test": 60,
+      "g3_collect": 60,
+      "g3_test": 60,
+      "g4_collect": 90,
+      "g4_test": 60,
+      "g5_collect": 60,
+      "g5_test": 60,
+      "build_site": 60,
+      "publish_if_enabled": 120
+    }
+  }
+}

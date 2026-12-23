@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>G4 WorldForge — CraftForge</title>
+<meta name="description" content="OpenEnv-compatible deterministic field-service dispatch benchmark archive for AI agents." />
+<meta property="og:title" content="G4 WorldForge — CraftForge" />
+<meta property="og:description" content="OpenEnv-compatible deterministic field-service dispatch benchmark archive for AI agents." />
+<meta property="og:type" content="website" />
+<style>
+:root{--bg:#0b1120;--card:#162032;--border:#2b3a55;--text:#e2e8f0;--muted:#94a3b8;--accent:#34d399;--blue:#38bdf8;--warn:#f59e0b;--bad:#f87171;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{background:#070c17;border-bottom:1px solid var(--border);padding:14px 20px;position:sticky;top:0;z-index:20}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.05rem;color:#fff}
+.nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:0.92rem}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.hero{padding:24px;background:linear-gradient(135deg,#064e3b,#0b1120);border:1px solid var(--border);border-radius:14px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:1.75rem}.hero p{margin:0;color:#cbd5e1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h2,.card h3{margin-top:0}
+.muted{color:var(--muted);font-size:0.88rem}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.78rem;background:#064e3b;color:#a7f3d0;margin-right:6px}
+.badge.warn{background:#78350f;color:#fde68a}.badge.bad{background:#7f1d1d;color:#fecaca}.badge.blue{background:#0c4a6e;color:#bae6fd}
+.btn{background:#059669;color:#fff;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:0.9rem}
+.btn:hover{background:#047857}.btn.sec{background:transparent;border:1px solid var(--border);color:var(--text)}
+textarea,input,select{width:100%;background:#070c17;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.82rem}
+table{width:100%;border-collapse:collapse;font-size:0.88rem}
+th,td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:#cbd5e1;font-weight:600}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.kpi-box{background:#070c1799;border:1px solid var(--border);border-radius:10px;padding:12px}
+.kpi{font-size:1.6rem;font-weight:700;color:#fff}
+footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.84rem;text-align:center}
+svg.cut{background:#070c17;border:1px solid var(--border);border-radius:8px;max-width:100%;height:auto;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="../index.html">🛠 CraftForge</a>
+    <nav class="nav-links">
+      <a href="../ledgermatch/index.html">#22 LedgerMatch</a>
+      <a href="../lorebridge/index.html">#23 LoreBridge</a>
+      <a href="../worldforge/index.html">#24 WorldForge</a>
+      <a href="../offcutmind/index.html">#25 OffcutMind</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="hero">
+  <h1>#24 · WorldForge — Agent Dispatch Benchmark Arena</h1>
+  <p>Deterministic, OpenEnv-compatible virtual field-service dispatch simulator. Rolling 60-episode cap, zero LLM tokens burned nightly.</p>
+  <div class="kpi-row">
+    <div class="kpi-box"><div class="kpi">15 / 60</div><div class="muted">Episodes Archived</div></div>
+    <div class="kpi-box"><div class="kpi">7</div><div class="muted">Hard Failure Instances</div></div>
+  </div>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn" href="../data/sample_episodes.json" download>Download OpenEnv Sample Pack (JSON)</a>
+    <a class="btn sec" href="../data/episodes_index.json" download>Download Full Benchmark Index</a>
+  </div>
+</div>
+<div class="card">
+  <table><thead><tr><th>Episode</th><th>Class</th><th>Greedy Nearest Baseline</th><th>Priority SLA Baseline</th></tr></thead><tbody id="wfRows"></tbody></table>
+</div>
+</main>
+<footer>CraftForge — Independent Layer-1 Sandbox. Zero-token deterministic utilities running 100% locally in your browser. Not CPA, tax, or legal advice.</footer>
+<script>
+const IDX = {"schema_version": "g4-worldforge-index-v1", "generated_at": "2026-12-23T10:53:50Z", "archive_cap": 60, "episodes_count": 15, "hard_instances_count": 7, "episodes": [{"episode_id": "wf-dispatch-hard-20261223", "seed": 20261223, "difficulty": "hard", "tech_count": 12, "absent_techs": 2, "order_count": 36, "cancelled_orders": 4, "greedy_nearest": {"policy": "greedy_nearest", "completed": 32, "uncompleted": 0, "active_orders": 32, "sla_breaches": 11, "sla_breach_rate": 0.344, "total_travel_km": 211.2, "total_overtime_min": 28.8, "total_penalty": 551.53, "reward": -551.53}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 32, "uncompleted": 0, "active_orders": 32, "sla_breaches": 12, "sla_breach_rate": 0.375, "total_travel_km": 306.3, "total_overtime_min": 0.0, "total_penalty": 667.6, "reward": -667.6}, "is_hard_instance": true}, {"episode_id": "wf-dispatch-hard-1010", "seed": 1010, "difficulty": "hard", "tech_count": 12, "absent_techs": 1, "order_count": 36, "cancelled_orders": 1, "greedy_nearest": {"policy": "greedy_nearest", "completed": 30, "uncompleted": 5, "active_orders": 35, "sla_breaches": 9, "sla_breach_rate": 0.257, "total_travel_km": 191.9, "total_overtime_min": 143.6, "total_penalty": 970.11, "reward": -970.11}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 31, "uncompleted": 4, "active_orders": 35, "sla_breaches": 8, "sla_breach_rate": 0.229, "total_travel_km": 314.5, "total_overtime_min": 87.2, "total_penalty": 967.18, "reward": -967.18}, "is_hard_instance": true}, {"episode_id": "wf-dispatch-hard-1009", "seed": 1009, "difficulty": "hard", "tech_count": 12, "absent_techs": 0, "order_count": 36, "cancelled_orders": 3, "greedy_nearest": {"policy": "greedy_nearest", "completed": 29, "uncompleted": 4, "active_orders": 33, "sla_breaches": 6, "sla_breach_rate": 0.182, "total_travel_km": 122.8, "total_overtime_min": 52.1, "total_penalty": 659.06, "reward": -659.06}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 33, "uncompleted": 0, "active_orders": 33, "sla_breaches": 11, "sla_breach_rate": 0.333, "total_travel_km": 298.8, "total_overtime_min": 0.0, "total_penalty": 633.54, "reward": -633.54}, "is_hard_instance": true}, {"episode_id": "wf-dispatch-hard-1008", "seed": 1008, "difficulty": "hard", "tech_count": 12, "absent_techs": 1, "order_count": 36, "cancelled_orders": 6, "greedy_nearest": {"policy": "greedy_nearest", "completed": 26, "uncompleted": 4, "active_orders": 30, "sla_breaches": 6, "sla_breach_rate": 0.2, "total_travel_km": 138.8, "total_overtime_min": 131.4, "total_penalty": 741.75, "reward": -741.75}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 30, "uncompleted": 0, "active_orders": 30, "sla_breaches": 14, "sla_breach_rate": 0.467, "total_travel_km": 281.5, "total_overtime_min": 0.0, "total_penalty": 687.74, "reward": -687.74}, "is_hard_instance": true}, {"episode_id": "wf-dispatch-hard-1007", "seed": 1007, "difficulty": "hard", "tech_count": 12, "absent_techs": 1, "order_count": 36, "cancelled_orders": 4, "greedy_nearest": {"policy": "greedy_nearest", "completed": 31, "uncompleted": 1, "active_orders": 32, "sla_breaches": 9, "sla_breach_rate": 0.281, "total_travel_km": 186.5, "total_overtime_min": 135.3, "total_penalty": 636.97, "reward": -636.97}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 30, "uncompleted": 2, "active_orders": 32, "sla_breaches": 7, "sla_breach_rate": 0.219, "total_travel_km": 244.0, "total_overtime_min": 95.1, "total_penalty": 703.83, "reward": -703.83}, "is_hard_instance": true}, {"episode_id": "wf-dispatch-hard-1004", "seed": 1004, "difficulty": "hard", "tech_count": 12, "absent_techs": 1, "order_count": 36, "cancelled_orders": 6, "greedy_nearest": {"policy": "greedy_nearest", "completed": 29, "uncompleted": 1, "active_orders": 30, "sla_breaches": 5, "sla_breach_rate": 0.167, "total_travel_km": 172.1, "total_overtime_min": 47.2, "total_penalty": 449.22, "reward": -449.22}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 28, "uncompleted": 2, "active_orders": 30, "sla_breaches": 8, "sla_breach_rate": 0.267, "total_travel_km": 342.6, "total_overtime_min": 183.8, "total_penalty": 918.16, "reward": -918.16}, "is_hard_instance": true}, {"episode_id": "wf-dispatch-hard-1002", "seed": 1002, "difficulty": "hard", "tech_count": 12, "absent_techs": 2, "order_count": 36, "cancelled_orders": 8, "greedy_nearest": {"policy": "greedy_nearest", "completed": 28, "uncompleted": 0, "active_orders": 28, "sla_breaches": 7, "sla_breach_rate": 0.25, "total_travel_km": 161.8, "total_overtime_min": 0.0, "total_penalty": 369.19, "reward": -369.19}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 28, "uncompleted": 0, "active_orders": 28, "sla_breaches": 7, "sla_breach_rate": 0.25, "total_travel_km": 289.5, "total_overtime_min": 0.0, "total_penalty": 522.41, "reward": -522.41}, "is_hard_instance": true}, {"episode_id": "wf-dispatch-standard-1014", "seed": 1014, "difficulty": "standard", "tech_count": 12, "absent_techs": 0, "order_count": 36, "cancelled_orders": 2, "greedy_nearest": {"policy": "greedy_nearest", "completed": 34, "uncompleted": 0, "active_orders": 34, "sla_breaches": 4, "sla_breach_rate": 0.118, "total_travel_km": 159.1, "total_overtime_min": 0.0, "total_penalty": 290.97, "reward": -290.97}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 34, "uncompleted": 0, "active_orders": 34, "sla_breaches": 0, "sla_breach_rate": 0.0, "total_travel_km": 311.9, "total_overtime_min": 0.0, "total_penalty": 374.32, "reward": -374.32}, "is_hard_instance": false}, {"episode_id": "wf-dispatch-standard-1013", "seed": 1013, "difficulty": "standard", "tech_count": 12, "absent_techs": 0, "order_count": 36, "cancelled_orders": 3, "greedy_nearest": {"policy": "greedy_nearest", "completed": 33, "uncompleted": 0, "active_orders": 33, "sla_breaches": 6, "sla_breach_rate": 0.182, "total_travel_km": 132.5, "total_overtime_min": 20.2, "total_penalty": 325.13, "reward": -325.13}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 33, "uncompleted": 0, "active_orders": 33, "sla_breaches": 0, "sla_breach_rate": 0.0, "total_travel_km": 266.7, "total_overtime_min": 0.0, "total_penalty": 320.06, "reward": -320.06}, "is_hard_instance": false}, {"episode_id": "wf-dispatch-standard-1012", "seed": 1012, "difficulty": "standard", "tech_count": 12, "absent_techs": 0, "order_count": 36, "cancelled_orders": 1, "greedy_nearest": {"policy": "greedy_nearest", "completed": 35, "uncompleted": 0, "active_orders": 35, "sla_breaches": 6, "sla_breach_rate": 0.171, "total_travel_km": 133.4, "total_overtime_min": 0.0, "total_penalty": 310.06, "reward": -310.06}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 35, "uncompleted": 0, "active_orders": 35, "sla_breaches": 0, "sla_breach_rate": 0.0, "total_travel_km": 293.5, "total_overtime_min": 0.0, "total_penalty": 352.19, "reward": -352.19}, "is_hard_instance": false}, {"episode_id": "wf-dispatch-standard-1011", "seed": 1011, "difficulty": "standard", "tech_count": 12, "absent_techs": 0, "order_count": 36, "cancelled_orders": 1, "greedy_nearest": {"policy": "greedy_nearest", "completed": 35, "uncompleted": 0, "active_orders": 35, "sla_breaches": 6, "sla_breach_rate": 0.171, "total_travel_km": 132.1, "total_overtime_min": 0.0, "total_penalty": 308.58, "reward": -308.58}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 35, "uncompleted": 0, "active_orders": 35, "sla_breaches": 0, "sla_breach_rate": 0.0, "total_travel_km": 303.1, "total_overtime_min": 0.0, "total_penalty": 363.7, "reward": -363.7}, "is_hard_instance": false}, {"episode_id": "wf-dispatch-hard-1006", "seed": 1006, "difficulty": "hard", "tech_count": 12, "absent_techs": 0, "order_count": 36, "cancelled_orders": 3, "greedy_nearest": {"policy": "greedy_nearest", "completed": 33, "uncompleted": 0, "active_orders": 33, "sla_breaches": 11, "sla_breach_rate": 0.333, "total_travel_km": 148.9, "total_overtime_min": 0.0, "total_penalty": 453.72, "reward": -453.72}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 33, "uncompleted": 0, "active_orders": 33, "sla_breaches": 7, "sla_breach_rate": 0.212, "total_travel_km": 317.4, "total_overtime_min": 0.0, "total_penalty": 555.87, "reward": -555.87}, "is_hard_instance": false}, {"episode_id": "wf-dispatch-hard-1005", "seed": 1005, "difficulty": "hard", "tech_count": 12, "absent_techs": 1, "order_count": 36, "cancelled_orders": 3, "greedy_nearest": {"policy": "greedy_nearest", "completed": 32, "uncompleted": 1, "active_orders": 33, "sla_breaches": 8, "sla_breach_rate": 0.242, "total_travel_km": 160.7, "total_overtime_min": 113.7, "total_penalty": 563.83, "reward": -563.83}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 33, "uncompleted": 0, "active_orders": 33, "sla_breaches": 8, "sla_breach_rate": 0.242, "total_travel_km": 252.2, "total_overtime_min": 75.0, "total_penalty": 562.63, "reward": -562.63}, "is_hard_instance": false}, {"episode_id": "wf-dispatch-hard-1003", "seed": 1003, "difficulty": "hard", "tech_count": 12, "absent_techs": 1, "order_count": 36, "cancelled_orders": 2, "greedy_nearest": {"policy": "greedy_nearest", "completed": 34, "uncompleted": 0, "active_orders": 34, "sla_breaches": 14, "sla_breach_rate": 0.412, "total_travel_km": 188.3, "total_overtime_min": 108.4, "total_penalty": 662.73, "reward": -662.73}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 34, "uncompleted": 0, "active_orders": 34, "sla_breaches": 0, "sla_breach_rate": 0.0, "total_travel_km": 323.8, "total_overtime_min": 0.0, "total_penalty": 388.6, "reward": -388.6}, "is_hard_instance": false}, {"episode_id": "wf-dispatch-hard-1001", "seed": 1001, "difficulty": "hard", "tech_count": 12, "absent_techs": 2, "order_count": 36, "cancelled_orders": 4, "greedy_nearest": {"policy": "greedy_nearest", "completed": 32, "uncompleted": 0, "active_orders": 32, "sla_breaches": 10, "sla_breach_rate": 0.312, "total_travel_km": 183.6, "total_overtime_min": 7.1, "total_penalty": 476.0, "reward": -476.0}, "priority_sla_first": {"policy": "priority_sla_first", "completed": 32, "uncompleted": 0, "active_orders": 32, "sla_breaches": 4, "sla_breach_rate": 0.125, "total_travel_km": 394.0, "total_overtime_min": 0.0, "total_penalty": 572.76, "reward": -572.76}, "is_hard_instance": false}]};
+function renderWF() {
+  const eps = IDX.episodes || [];
+  document.getElementById('wfRows').innerHTML = eps.map(e => `<tr>
+    <td><strong>${e.episode_id}</strong><br/><span class="muted">${e.tech_count} techs (${e.absent_techs} absent) · ${e.order_count} jobs</span></td>
+    <td><span class="badge ${e.is_hard_instance?'bad':'blue'}">${e.is_hard_instance?'HARD':'standard'}</span></td>
+    <td>${e.greedy_nearest.reward}<br/><span class="muted">SLA breach: ${Math.round(e.greedy_nearest.sla_breach_rate*100)}%</span></td>
+    <td>${e.priority_sla_first.reward}<br/><span class="muted">SLA breach: ${Math.round(e.priority_sla_first.sla_breach_rate*100)}%</span></td>
+  </tr>`).join('');
+}
+document.addEventListener('DOMContentLoaded', renderWF);
+</script>
+</body>
+</html>

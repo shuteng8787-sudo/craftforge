@@ -1,0 +1,9 @@
+# CraftForge (07 · #22–#25 · Layer-1 Sandbox)
+> Four zero-token, deterministic, browser-local operational utilities & open eval benchmarks.
+
+- Home: https://shuteng8787-sudo.github.io/craftforge/
+- G1 LedgerMatch: https://shuteng8787-sudo.github.io/craftforge/ledgermatch/
+- G3 LoreBridge: https://shuteng8787-sudo.github.io/craftforge/lorebridge/
+- G4 WorldForge: https://shuteng8787-sudo.github.io/craftforge/worldforge/
+- G5 OffcutMind: https://shuteng8787-sudo.github.io/craftforge/offcutmind/
+- OpenEnv Sample Pack: https://shuteng8787-sudo.github.io/craftforge/data/sample_episodes.json

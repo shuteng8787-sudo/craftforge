@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>G3 LoreBridge — CraftForge</title>
+<meta name="description" content="Godot CSV incremental localization delta extractor and deterministic QA checker for indie games." />
+<meta property="og:title" content="G3 LoreBridge — CraftForge" />
+<meta property="og:description" content="Godot CSV incremental localization delta extractor and deterministic QA checker for indie games." />
+<meta property="og:type" content="website" />
+<style>
+:root{--bg:#0b1120;--card:#162032;--border:#2b3a55;--text:#e2e8f0;--muted:#94a3b8;--accent:#34d399;--blue:#38bdf8;--warn:#f59e0b;--bad:#f87171;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{background:#070c17;border-bottom:1px solid var(--border);padding:14px 20px;position:sticky;top:0;z-index:20}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.05rem;color:#fff}
+.nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:0.92rem}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.hero{padding:24px;background:linear-gradient(135deg,#064e3b,#0b1120);border:1px solid var(--border);border-radius:14px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:1.75rem}.hero p{margin:0;color:#cbd5e1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h2,.card h3{margin-top:0}
+.muted{color:var(--muted);font-size:0.88rem}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.78rem;background:#064e3b;color:#a7f3d0;margin-right:6px}
+.badge.warn{background:#78350f;color:#fde68a}.badge.bad{background:#7f1d1d;color:#fecaca}.badge.blue{background:#0c4a6e;color:#bae6fd}
+.btn{background:#059669;color:#fff;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:0.9rem}
+.btn:hover{background:#047857}.btn.sec{background:transparent;border:1px solid var(--border);color:var(--text)}
+textarea,input,select{width:100%;background:#070c17;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.82rem}
+table{width:100%;border-collapse:collapse;font-size:0.88rem}
+th,td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:#cbd5e1;font-weight:600}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.kpi-box{background:#070c1799;border:1px solid var(--border);border-radius:10px;padding:12px}
+.kpi{font-size:1.6rem;font-weight:700;color:#fff}
+footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.84rem;text-align:center}
+svg.cut{background:#070c17;border:1px solid var(--border);border-radius:8px;max-width:100%;height:auto;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="../index.html">🛠 CraftForge</a>
+    <nav class="nav-links">
+      <a href="../ledgermatch/index.html">#22 LedgerMatch</a>
+      <a href="../lorebridge/index.html">#23 LoreBridge</a>
+      <a href="../worldforge/index.html">#24 WorldForge</a>
+      <a href="../offcutmind/index.html">#25 OffcutMind</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="hero">
+  <h1>#23 · LoreBridge — Indie Game Localization Delta & QA</h1>
+  <p>Browser-local Godot CSV incremental delta extractor, placeholder crash guard, BBCode tag checker, glossary validator, and UI overflow detector.</p>
+</div>
+<div class="card">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <button class="btn" onclick="runQA()">Run QA & Delta</button>
+    <button class="btn sec" onclick="loadSample()">Load Godot Sample</button>
+    <button class="btn sec" onclick="exportDelta()">Export Delta CSV</button>
+  </div>
+  <div class="grid2">
+    <div><label class="muted">Base Godot CSV</label><textarea id="baseCsv" rows="7"></textarea></div>
+    <div><label class="muted">Updated Godot CSV</label><textarea id="updCsv" rows="7"></textarea></div>
+  </div>
+  <div style="margin-top:12px"><label class="muted">Glossary Termbase (JSON)</label><textarea id="glossJson" rows="4"></textarea></div>
+</div>
+<div class="card" id="qaOut"></div>
+</main>
+<footer>CraftForge — Independent Layer-1 Sandbox. Zero-token deterministic utilities running 100% locally in your browser. Not CPA, tax, or legal advice.</footer>
+<script>
+const SAMPLE = {"schema_version": "g3-lorebridge-v1", "generated_at": "2026-12-23T10:53:50Z", "base_csv": "keys,en,zh,es\nUI_PLAY,Play,开始游戏,Jugar\nITEM_BLADE,Starlight Blade,星辉之刃,Hoja Estelar\nHUD_HP,HP: {hp}/{max_hp},生命值：{hp}/{max_hp},PV: {hp}/{max_hp}\n", "updated_csv": "keys,en,zh,es\nUI_PLAY,Play,开始游戏,Comenzar la aventura ahora mismo\nITEM_BLADE,Starlight Blade,星光剑,Hoja Estelar\nHUD_HP,HP: {hp}/{max_hp},生命值：{hp},PV: {hp}/{max_hp}\nBOSS_INTRO,[b]Commander %s[/b] arrives!,[b]指挥官 %s 登场！,¡[b]Comandante %s[/b] llega!\nUI_QUIT,Quit,退出,\n", "glossary": {"Starlight Blade": {"zh": "星辉之刃", "es": "Hoja Estelar"}}, "delta": {"added": ["BOSS_INTRO", "UI_QUIT"], "changed": [], "removed": []}, "qa": {"keys_scanned": 5, "target_langs": ["zh", "es"], "checks_run": 30, "issues_count": 4, "severity_counts": {"critical": 2, "medium": 1, "high": 1}, "issues": [{"key": "BOSS_INTRO", "lang": "zh", "severity": "critical", "check": "bbcode_unbalanced", "detail": "Broken BBCode tags in '[b]指挥官 %s 登场！'"}, {"key": "HUD_HP", "lang": "zh", "severity": "critical", "check": "placeholder_mismatch", "detail": "Expected {'{hp}': 1, '{max_hp}': 1}, got {'{hp}': 1}"}, {"key": "ITEM_BLADE", "lang": "zh", "severity": "medium", "check": "glossary_violation", "detail": "Term 'Starlight Blade' requires '星辉之刃' in zh."}, {"key": "UI_QUIT", "lang": "es", "severity": "high", "check": "missing_translation", "detail": "Empty target string."}]}};
+function parseCSV(txt) {
+  const lines = txt.trim().split(/\r?\n/).filter(Boolean);
+  if (lines.length < 2) return {};
+  const hdr = lines[0].split(',').map(s=>s.trim());
+  const out = {};
+  lines.slice(1).forEach(ln => {
+    const vals = ln.split(',');
+    const k = (vals[0]||'').trim(); if (!k) return;
+    out[k] = {}; hdr.slice(1).forEach((h,i)=>out[k][h]=(vals[i+1]||''));
+  });
+  return out;
+}
+const PH_RE = /(%(?:\d+\$)?[+\- 0#]*\d*(?:\.\d+)?[sdifuxX]|\{[A-Za-z0-9_.:-]+\})/g;
+function phSig(s) { return ((s||'').match(PH_RE)||[]).sort().join('|'); }
+function bbOk(s) {
+  const re = /\[(\/?)([a-zA-Z]+)(?:=[^\]]*)?\]/g; const st=[]; let m;
+  while ((m = re.exec(s||''))) {
+    const t=m[2].toLowerCase();
+    if (!m[1]) st.push(t); else { if (!st.length || st.pop()!==t) return false; }
+  }
+  return st.length===0;
+}
+let lastDeltaRows = [];
+function loadSample() {
+  document.getElementById('baseCsv').value = SAMPLE.base_csv.trim();
+  document.getElementById('updCsv').value = SAMPLE.updated_csv.trim();
+  document.getElementById('glossJson').value = JSON.stringify(SAMPLE.glossary, null, 2);
+  runQA();
+}
+function runQA() {
+  const base = parseCSV(document.getElementById('baseCsv').value);
+  const upd = parseCSV(document.getElementById('updCsv').value);
+  let gloss = {}; try { gloss = JSON.parse(document.getElementById('glossJson').value||'{}'); } catch { gloss={}; }
+  const added=[], changed=[];
+  Object.keys(upd).forEach(k => {
+    if (!base[k]) added.push(k);
+    else if ((upd[k].en||'') !== (base[k].en||'')) changed.push(k);
+  });
+  lastDeltaRows = [...added, ...changed].map(k=>[added.includes(k)?'added':'changed', k, upd[k].en||'']);
+  const langs = Array.from(new Set(Object.values(upd).flatMap(r=>Object.keys(r)))).filter(l=>l!=='en');
+  const issues = [];
+  Object.keys(upd).forEach(k => {
+    const src = upd[k].en||'';
+    langs.forEach(lg => {
+      const tgt = upd[k][lg]||'';
+      if (!tgt.trim()) { issues.push({k,lg,sev:'high',chk:'missing_translation',d:'Empty string'}); return; }
+      if (phSig(src)!==phSig(tgt)) issues.push({k,lg,sev:'critical',chk:'placeholder_mismatch',d:`Expected [${phSig(src)}], got [${phSig(tgt)}]`});
+      if (!bbOk(tgt)) issues.push({k,lg,sev:'critical',chk:'bbcode_unbalanced',d:`Broken BBCode in: ${tgt}`});
+      Object.entries(gloss).forEach(([term,map])=>{
+        if (src.toLowerCase().includes(term.toLowerCase()) && map[lg] && !tgt.includes(map[lg]))
+          issues.push({k,lg,sev:'medium',chk:'glossary_violation',d:`Expected "${map[lg]}" for "${term}"`});
+      });
+      if (tgt.length>40 || (src.length>=6 && tgt.length>src.length*1.8))
+        issues.push({k,lg,sev:'low',chk:'ui_overflow',d:`len=${tgt.length} vs src=${src.length}`});
+    });
+  });
+  document.getElementById('qaOut').innerHTML = `
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi">${Object.keys(upd).length}</div><div class="muted">Keys Scanned</div></div>
+      <div class="kpi-box"><div class="kpi">${added.length} / ${changed.length}</div><div class="muted">Delta (Added / Changed)</div></div>
+      <div class="kpi-box"><div class="kpi">${issues.length}</div><div class="muted">QA Issues Found</div></div>
+    </div>
+    <h3 style="margin-top:16px">Issues Table</h3>
+    <table><thead><tr><th>Severity</th><th>Key</th><th>Lang</th><th>Check</th><th>Detail</th></tr></thead>
+    <tbody>${issues.map(i=>`<tr><td><span class="badge ${i.sev==='critical'||i.sev==='high'?'bad':'warn'}">${i.sev}</span></td><td>${i.k}</td><td>${i.lg}</td><td>${i.chk}</td><td>${i.d}</td></tr>`).join('')}</tbody></table>`;
+}
+function exportDelta() {
+  const csv = ['status,key,en'].concat(lastDeltaRows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='lorebridge_delta.csv'; a.click();
+}
+document.addEventListener('DOMContentLoaded', loadSample);
+</script>
+</body>
+</html>

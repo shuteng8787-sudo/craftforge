@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>G5 OffcutMind — CraftForge</title>
+<meta name="description" content="2D guillotine sheet cutting optimizer prioritizing reusable workshop offcuts with live SVG diagrams." />
+<meta property="og:title" content="G5 OffcutMind — CraftForge" />
+<meta property="og:description" content="2D guillotine sheet cutting optimizer prioritizing reusable workshop offcuts with live SVG diagrams." />
+<meta property="og:type" content="website" />
+<style>
+:root{--bg:#0b1120;--card:#162032;--border:#2b3a55;--text:#e2e8f0;--muted:#94a3b8;--accent:#34d399;--blue:#38bdf8;--warn:#f59e0b;--bad:#f87171;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{background:#070c17;border-bottom:1px solid var(--border);padding:14px 20px;position:sticky;top:0;z-index:20}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.05rem;color:#fff}
+.nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:0.92rem}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.hero{padding:24px;background:linear-gradient(135deg,#064e3b,#0b1120);border:1px solid var(--border);border-radius:14px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:1.75rem}.hero p{margin:0;color:#cbd5e1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h2,.card h3{margin-top:0}
+.muted{color:var(--muted);font-size:0.88rem}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.78rem;background:#064e3b;color:#a7f3d0;margin-right:6px}
+.badge.warn{background:#78350f;color:#fde68a}.badge.bad{background:#7f1d1d;color:#fecaca}.badge.blue{background:#0c4a6e;color:#bae6fd}
+.btn{background:#059669;color:#fff;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:0.9rem}
+.btn:hover{background:#047857}.btn.sec{background:transparent;border:1px solid var(--border);color:var(--text)}
+textarea,input,select{width:100%;background:#070c17;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.82rem}
+table{width:100%;border-collapse:collapse;font-size:0.88rem}
+th,td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:#cbd5e1;font-weight:600}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.kpi-box{background:#070c1799;border:1px solid var(--border);border-radius:10px;padding:12px}
+.kpi{font-size:1.6rem;font-weight:700;color:#fff}
+footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.84rem;text-align:center}
+svg.cut{background:#070c17;border:1px solid var(--border);border-radius:8px;max-width:100%;height:auto;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="../index.html">🛠 CraftForge</a>
+    <nav class="nav-links">
+      <a href="../ledgermatch/index.html">#22 LedgerMatch</a>
+      <a href="../lorebridge/index.html">#23 LoreBridge</a>
+      <a href="../worldforge/index.html">#24 WorldForge</a>
+      <a href="../offcutmind/index.html">#25 OffcutMind</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="hero">
+  <h1>#25 · OffcutMind — 2D Sheet Nesting & Offcut Optimizer</h1>
+  <p>Cross-order guillotine cutting prioritizing existing workshop offcuts before opening new stock sheets. Live SVG cut plans & persistent inventory JSON.</p>
+</div>
+<div class="card">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <select id="scSelect" style="max-width:420px"></select>
+    <button class="btn sec" onclick="exportOffcuts()">Export Salvage Offcuts JSON</button>
+  </div>
+</div>
+<div class="card" id="cutOut"></div>
+</main>
+<footer>CraftForge — Independent Layer-1 Sandbox. Zero-token deterministic utilities running 100% locally in your browser. Not CPA, tax, or legal advice.</footer>
+<script>
+const SAMPLE = {"schema_version": "g5-offcutmind-v1", "generated_at": "2026-12-23T10:53:51Z", "scenarios_count": 4, "total_dollars_saved_usd": 225.0, "scenarios": [{"id": "sc-kitchen-cabinet-batch", "name": "Kitchen Cabinet Multi-Order (Birch Ply 18mm)", "input": {"id": "sc-kitchen-cabinet-batch", "name": "Kitchen Cabinet Multi-Order (Birch Ply 18mm)", "stock_w": 2440, "stock_h": 1220, "stock_cost_usd": 72.0, "kerf": 3, "offcuts": [{"id": "OC-101", "w": 1100, "h": 720}, {"id": "OC-102", "w": 900, "h": 600}, {"id": "OC-103", "w": 1220, "h": 650}], "parts": [{"label": "SidePanel", "order_id": "ORD-A", "w": 720, "h": 560, "qty": 4, "allow_rotate": true}, {"label": "Shelf", "order_id": "ORD-A", "w": 860, "h": 500, "qty": 3, "allow_rotate": true}, {"label": "DrawerFront", "order_id": "ORD-B", "w": 600, "h": 240, "qty": 4, "allow_rotate": true}, {"label": "BasePanel", "order_id": "ORD-B", "w": 900, "h": 560, "qty": 2, "allow_rotate": true}]}, "plan": {"stock_w": 2440, "stock_h": 1220, "kerf": 3, "stock_cost_usd": 72.0, "with_offcuts": {"sheets": [{"sheet_id": "OC-102", "source": "offcut", "w": 900, "h": 600, "placements": [{"label": "BasePanel#1", "order_id": "ORD-B", "x": 0, "y": 0, "w": 900, "h": 560, "rotated": false}], "salvage": []}, {"sheet_id": "OC-101", "source": "offcut", "w": 1100, "h": 720, "placements": [{"label": "BasePanel#2", "order_id": "ORD-B", "x": 0, "y": 0, "w": 900, "h": 560, "rotated": false}], "salvage": []}, {"sheet_id": "OC-103", "source": "offcut", "w": 1220, "h": 650, "placements": [{"label": "Shelf#1", "order_id": "ORD-A", "x": 0, "y": 0, "w": 860, "h": 500, "rotated": false}], "salvage": [{"w": 357, "h": 500, "area": 178500}]}, {"sheet_id": "NEW-1", "source": "new_stock", "w": 2440, "h": 1220, "placements": [{"label": "Shelf#2", "order_id": "ORD-A", "x": 0, "y": 0, "w": 500, "h": 860, "rotated": true}, {"label": "Shelf#3", "order_id": "ORD-A", "x": 503, "y": 0, "w": 500, "h": 860, "rotated": true}, {"label": "SidePanel#1", "order_id": "ORD-A", "x": 1006, "y": 0, "w": 560, "h": 720, "rotated": true}, {"label": "SidePanel#2", "order_id": "ORD-A", "x": 1569, "y": 0, "w": 560, "h": 720, "rotated": true}, {"label": "DrawerFront#1", "order_id": "ORD-B", "x": 2132, "y": 0, "w": 240, "h": 600, "rotated": true}, {"label": "DrawerFront#2", "order_id": "ORD-B", "x": 0, "y": 863, "w": 600, "h": 240, "rotated": false}, {"label": "DrawerFront#3", "order_id": "ORD-B", "x": 603, "y": 863, "w": 600, "h": 240, "rotated": false}, {"label": "DrawerFront#4", "order_id": "ORD-B", "x": 1206, "y": 863, "w": 600, "h": 240, "rotated": false}], "salvage": [{"w": 631, "h": 240, "area": 151440}]}, {"sheet_id": "NEW-2", "source": "new_stock", "w": 2440, "h": 1220, "placements": [{"label": "SidePanel#3", "order_id": "ORD-A", "x": 0, "y": 0, "w": 560, "h": 720, "rotated": true}, {"label": "SidePanel#4", "order_id": "ORD-A", "x": 563, "y": 0, "w": 560, "h": 720, "rotated": true}], "salvage": [{"w": 2440, "h": 497, "area": 1212680}, {"w": 1314, "h": 720, "area": 946080}]}], "offcuts_used": 3, "new_stock_used": 2, "cost_usd": 144.0, "utilization_pct": 55.5, "unplaced_count": 0, "salvage_offcuts": [{"w": 2440, "h": 497, "area": 1212680}, {"w": 1314, "h": 720, "area": 946080}, {"w": 357, "h": 500, "area": 178500}, {"w": 631, "h": 240, "area": 151440}]}, "fresh_only_baseline": {"new_stock_used": 3, "cost_usd": 216.0, "utilization_pct": 50.2}, "sheets_saved": 1, "dollars_saved_usd": 72.0}}, {"id": "sc-bookshelf-shop", "name": "Custom Bookshelf + Desk Top (Oak Veneer)", "input": {"id": "sc-bookshelf-shop", "name": "Custom Bookshelf + Desk Top (Oak Veneer)", "stock_w": 2440, "stock_h": 1220, "stock_cost_usd": 95.0, "kerf": 3, "offcuts": [{"id": "OC-201", "w": 1400, "h": 650}, {"id": "OC-202", "w": 1000, "h": 420}], "parts": [{"label": "DeskTop", "order_id": "ORD-C", "w": 1350, "h": 600, "qty": 1, "allow_rotate": false}, {"label": "ShelfWide", "order_id": "ORD-D", "w": 960, "h": 320, "qty": 5, "allow_rotate": true}, {"label": "Divider", "order_id": "ORD-D", "w": 400, "h": 320, "qty": 4, "allow_rotate": true}]}, "plan": {"stock_w": 2440, "stock_h": 1220, "kerf": 3, "stock_cost_usd": 95.0, "with_offcuts": {"sheets": [{"sheet_id": "OC-202", "source": "offcut", "w": 1000, "h": 420, "placements": [{"label": "ShelfWide#1", "order_id": "ORD-D", "x": 0, "y": 0, "w": 960, "h": 320, "rotated": false}], "salvage": []}, {"sheet_id": "OC-201", "source": "offcut", "w": 1400, "h": 650, "placements": [{"label": "DeskTop", "order_id": "ORD-C", "x": 0, "y": 0, "w": 1350, "h": 600, "rotated": false}], "salvage": []}, {"sheet_id": "NEW-1", "source": "new_stock", "w": 2440, "h": 1220, "placements": [{"label": "ShelfWide#2", "order_id": "ORD-D", "x": 0, "y": 0, "w": 320, "h": 960, "rotated": true}, {"label": "ShelfWide#3", "order_id": "ORD-D", "x": 323, "y": 0, "w": 320, "h": 960, "rotated": true}, {"label": "ShelfWide#4", "order_id": "ORD-D", "x": 646, "y": 0, "w": 320, "h": 960, "rotated": true}, {"label": "ShelfWide#5", "order_id": "ORD-D", "x": 969, "y": 0, "w": 320, "h": 960, "rotated": true}, {"label": "Divider#1", "order_id": "ORD-D", "x": 1292, "y": 0, "w": 320, "h": 400, "rotated": true}, {"label": "Divider#2", "order_id": "ORD-D", "x": 1615, "y": 0, "w": 320, "h": 400, "rotated": true}, {"label": "Divider#3", "order_id": "ORD-D", "x": 1938, "y": 0, "w": 320, "h": 400, "rotated": true}, {"label": "Divider#4", "order_id": "ORD-D", "x": 1292, "y": 403, "w": 320, "h": 400, "rotated": true}], "salvage": [{"w": 2440, "h": 257, "area": 627080}, {"w": 825, "h": 400, "area": 330000}]}], "offcuts_used": 2, "new_stock_used": 1, "cost_usd": 95.0, "utilization_pct": 66.4, "unplaced_count": 0, "salvage_offcuts": [{"w": 2440, "h": 257, "area": 627080}, {"w": 825, "h": 400, "area": 330000}]}, "fresh_only_baseline": {"new_stock_used": 2, "cost_usd": 190.0, "utilization_pct": 48.0}, "sheets_saved": 1, "dollars_saved_usd": 95.0}}, {"id": "sc-signage-acrylic", "name": "Retail Display Acrylic Batch", "input": {"id": "sc-signage-acrylic", "name": "Retail Display Acrylic Batch", "stock_w": 2000, "stock_h": 1000, "stock_cost_usd": 58.0, "kerf": 3, "offcuts": [{"id": "OC-301", "w": 950, "h": 650}, {"id": "OC-302", "w": 800, "h": 500}], "parts": [{"label": "Backplate", "order_id": "ORD-E", "w": 900, "h": 600, "qty": 2, "allow_rotate": true}, {"label": "Riser", "order_id": "ORD-E", "w": 420, "h": 280, "qty": 4, "allow_rotate": true}, {"label": "HeaderStrip", "order_id": "ORD-F", "w": 750, "h": 180, "qty": 3, "allow_rotate": true}]}, "plan": {"stock_w": 2000, "stock_h": 1000, "kerf": 3, "stock_cost_usd": 58.0, "with_offcuts": {"sheets": [{"sheet_id": "OC-302", "source": "offcut", "w": 800, "h": 500, "placements": [{"label": "HeaderStrip#1", "order_id": "ORD-F", "x": 0, "y": 0, "w": 750, "h": 180, "rotated": false}, {"label": "HeaderStrip#2", "order_id": "ORD-F", "x": 0, "y": 183, "w": 750, "h": 180, "rotated": false}], "salvage": []}, {"sheet_id": "OC-301", "source": "offcut", "w": 950, "h": 650, "placements": [{"label": "Backplate#1", "order_id": "ORD-E", "x": 0, "y": 0, "w": 900, "h": 600, "rotated": false}], "salvage": []}, {"sheet_id": "NEW-1", "source": "new_stock", "w": 2000, "h": 1000, "placements": [{"label": "Backplate#2", "order_id": "ORD-E", "x": 0, "y": 0, "w": 600, "h": 900, "rotated": true}, {"label": "HeaderStrip#3", "order_id": "ORD-F", "x": 603, "y": 0, "w": 180, "h": 750, "rotated": true}, {"label": "Riser#1", "order_id": "ORD-E", "x": 786, "y": 0, "w": 280, "h": 420, "rotated": true}, {"label": "Riser#2", "order_id": "ORD-E", "x": 1069, "y": 0, "w": 280, "h": 420, "rotated": true}, {"label": "Riser#3", "order_id": "ORD-E", "x": 1352, "y": 0, "w": 280, "h": 420, "rotated": true}, {"label": "Riser#4", "order_id": "ORD-E", "x": 1635, "y": 0, "w": 280, "h": 420, "rotated": true}], "salvage": [{"w": 1214, "h": 327, "area": 396978}]}], "offcuts_used": 2, "new_stock_used": 1, "cost_usd": 58.0, "utilization_pct": 64.8, "unplaced_count": 0, "salvage_offcuts": [{"w": 1214, "h": 327, "area": 396978}]}, "fresh_only_baseline": {"new_stock_used": 2, "cost_usd": 116.0, "utilization_pct": 48.9}, "sheets_saved": 1, "dollars_saved_usd": 58.0}}, {"id": "sc-packaging-crates", "name": "Exhibition Crate Panels (OSB 12mm)", "input": {"id": "sc-packaging-crates", "name": "Exhibition Crate Panels (OSB 12mm)", "stock_w": 2440, "stock_h": 1220, "stock_cost_usd": 38.0, "kerf": 4, "offcuts": [{"id": "OC-401", "w": 1220, "h": 850}], "parts": [{"label": "CrateEnd", "order_id": "ORD-G", "w": 800, "h": 600, "qty": 4, "allow_rotate": true}, {"label": "CrateLid", "order_id": "ORD-G", "w": 1180, "h": 800, "qty": 2, "allow_rotate": true}]}, "plan": {"stock_w": 2440, "stock_h": 1220, "kerf": 4, "stock_cost_usd": 38.0, "with_offcuts": {"sheets": [{"sheet_id": "OC-401", "source": "offcut", "w": 1220, "h": 850, "placements": [{"label": "CrateLid#1", "order_id": "ORD-G", "x": 0, "y": 0, "w": 1180, "h": 800, "rotated": false}], "salvage": []}, {"sheet_id": "NEW-1", "source": "new_stock", "w": 2440, "h": 1220, "placements": [{"label": "CrateLid#2", "order_id": "ORD-G", "x": 0, "y": 0, "w": 800, "h": 1180, "rotated": true}, {"label": "CrateEnd#1", "order_id": "ORD-G", "x": 804, "y": 0, "w": 600, "h": 800, "rotated": true}, {"label": "CrateEnd#2", "order_id": "ORD-G", "x": 1408, "y": 0, "w": 600, "h": 800, "rotated": true}], "salvage": [{"w": 1636, "h": 376, "area": 615136}, {"w": 428, "h": 800, "area": 342400}]}, {"sheet_id": "NEW-2", "source": "new_stock", "w": 2440, "h": 1220, "placements": [{"label": "CrateEnd#3", "order_id": "ORD-G", "x": 0, "y": 0, "w": 600, "h": 800, "rotated": true}, {"label": "CrateEnd#4", "order_id": "ORD-G", "x": 604, "y": 0, "w": 600, "h": 800, "rotated": true}], "salvage": [{"w": 2440, "h": 416, "area": 1015040}, {"w": 1232, "h": 800, "area": 985600}]}], "offcuts_used": 1, "new_stock_used": 2, "cost_usd": 76.0, "utilization_pct": 54.5, "unplaced_count": 0, "salvage_offcuts": [{"w": 2440, "h": 416, "area": 1015040}, {"w": 1232, "h": 800, "area": 985600}, {"w": 1636, "h": 376, "area": 615136}, {"w": 428, "h": 800, "area": 342400}]}, "fresh_only_baseline": {"new_stock_used": 2, "cost_usd": 76.0, "utilization_pct": 64.0}, "sheets_saved": 0, "dollars_saved_usd": 0.0}}]};
+const COLORS = ['#0ea5e9','#10b981','#f59e0b','#8b5cf6','#ec4899','#14b8a6'];
+function packOne(sw, sh, kerf, rem) {
+  const free = [[0,0,sw,sh]], placed = [], un = [];
+  rem.forEach(p => {
+    let best = null;
+    free.forEach(([rx,ry,rw,rh], ri) => {
+      const opts = [[false,p.w,p.h]]; if (p.allow_rotate!==false && p.w!==p.h) opts.push([true,p.h,p.w]);
+      opts.forEach(([rot,cw,ch]) => {
+        if (cw<=rw && ch<=rh) {
+          const cand = [rw*rh-cw*ch, ry, rx, ri, cw, ch, rot];
+          if (!best || cand[0]<best[0]) best = cand;
+        }
+      });
+    });
+    if (!best) { un.push(p); return; }
+    const [,,,ri,cw,ch,rot] = best;
+    const [rx,ry,rw,rh] = free.splice(ri,1)[0];
+    placed.push({label:p.label, x:rx, y:ry, w:cw, h:ch, rot});
+    if (rw-cw-kerf>=50) free.push([rx+cw+kerf, ry, rw-cw-kerf, ch]);
+    if (rh-ch-kerf>=50) free.push([rx, ry+ch+kerf, rw, rh-ch-kerf]);
+  });
+  const salvage = free.filter(f=>f[2]>=200&&f[3]>=200).map(f=>({w:f[2],h:f[3]}));
+  return {placed, salvage, un};
+}
+function renderScenario(sc) {
+  const out = document.getElementById('cutOut');
+  const p = sc.plan;
+  const wo = p.with_offcuts;
+  const svgs = wo.sheets.map(sh => {
+    const scale = 680 / Math.max(sh.w, 1200);
+    const W = Math.round(sh.w * scale), H = Math.round(sh.h * scale);
+    const rects = sh.placements.map((pl, idx) => {
+      const x=pl.x*scale, y=pl.y*scale, w=pl.w*scale, h=pl.h*scale, c=COLORS[idx%COLORS.length];
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}55" stroke="${c}" stroke-width="1.5"/>` +
+             (w>48&&h>22 ? `<text x="${x+5}" y="${y+15}" fill="#f8fafc" font-size="11">${pl.label}</text>` : '');
+    }).join('');
+    return `<div><div class="muted"><span class="badge ${sh.source==='offcut'?'':'blue'}">${sh.source}</span> <strong>${sh.sheet_id}</strong> (${sh.w}×${sh.h} mm) — ${sh.placements.length} parts</div>
+      <svg class="cut" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="#0f172a" stroke="#475569"/>${rects}</svg></div>`;
+  }).join('');
+  out.innerHTML = `<div class="kpi-row">
+    <div class="kpi-box"><div class="kpi">${wo.offcuts_used}</div><div class="muted">Offcuts Reused</div></div>
+    <div class="kpi-box"><div class="kpi">${wo.new_stock_used} vs ${p.fresh_only_baseline.new_stock_used}</div><div class="muted">New Sheets (vs Baseline)</div></div>
+    <div class="kpi-box"><div class="kpi">${wo.utilization_pct}%</div><div class="muted">Utilization</div></div>
+    <div class="kpi-box"><div class="kpi" style="color:var(--accent)">$${p.dollars_saved_usd}</div><div class="muted">Savings vs Fresh-Only</div></div>
+  </div><div style="margin-top:16px">${svgs}</div>`;
+}
+function exportOffcuts() {
+  const idx = parseInt(document.getElementById('scSelect').value || '0', 10);
+  const sc = SAMPLE.scenarios[idx];
+  const data = {exported_from: sc.id, salvage_offcuts: sc.plan.with_offcuts.salvage_offcuts};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})); a.download='offcut_inventory.json'; a.click();
+}
+function init() {
+  const sel = document.getElementById('scSelect');
+  sel.innerHTML = SAMPLE.scenarios.map((s,i)=>`<option value="${i}">${s.name} (saved $${s.plan.dollars_saved_usd})</option>`).join('');
+  sel.onchange = () => renderScenario(SAMPLE.scenarios[parseInt(sel.value,10)]);
+  renderScenario(SAMPLE.scenarios[0]);
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
