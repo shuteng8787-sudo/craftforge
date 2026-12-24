@@ -1,9 +1,9 @@
 {
   "schema_version": "g4-worldforge-index-v2",
   "generator_version": "2.0",
-  "generated_at": "2026-12-24T00:04:01Z",
+  "generated_at": "2026-12-24T17:06:52Z",
   "archive_cap": 60,
-  "episodes_count": 16,
+  "episodes_count": 17,
   "hard_instances_count": 2,
   "historical_hard_summary": {
     "total_unique_hard_seen": 2,
@@ -127,6 +127,65 @@
         "reward": -699.0
       },
       "is_hard_instance": true
+    },
+    {
+      "episode_id": "wf-dispatch-hard-20261225",
+      "generator_version": "2.0",
+      "seed": 20261225,
+      "difficulty": "hard",
+      "tech_count": 12,
+      "absent_techs": 1,
+      "order_count": 36,
+      "cancelled_orders": 2,
+      "greedy_nearest": {
+        "policy": "greedy_nearest",
+        "completed": 31,
+        "uncompleted": 3,
+        "active_orders": 34,
+        "sla_breaches": 12,
+        "sla_breach_rate": 0.353,
+        "total_travel_km": 206.3,
+        "total_overtime_min": 137.0,
+        "total_penalty": 897.21,
+        "reward": -897.21
+      },
+      "online_urgent_nearest": {
+        "policy": "online_urgent_nearest",
+        "completed": 33,
+        "uncompleted": 1,
+        "active_orders": 34,
+        "sla_breaches": 7,
+        "sla_breach_rate": 0.206,
+        "total_travel_km": 234.7,
+        "total_overtime_min": 146.1,
+        "total_penalty": 653.6,
+        "reward": -653.6
+      },
+      "offline_priority_sla_oracle": {
+        "policy": "offline_priority_sla_oracle",
+        "completed": 29,
+        "uncompleted": 5,
+        "active_orders": 34,
+        "sla_breaches": 6,
+        "sla_breach_rate": 0.176,
+        "total_travel_km": 276.9,
+        "total_overtime_min": 116.1,
+        "total_penalty": 975.25,
+        "reward": -975.25
+      },
+      "priority_sla_first": {
+        "policy": "offline_priority_sla_oracle",
+        "completed": 29,
+        "uncompleted": 5,
+        "active_orders": 34,
+        "sla_breaches": 6,
+        "sla_breach_rate": 0.176,
+        "total_travel_km": 276.9,
+        "total_overtime_min": 116.1,
+        "total_penalty": 975.25,
+        "reward": -975.25
+      },
+      "is_hard_instance": false
     },
     {
       "episode_id": "wf-dispatch-hard-20261224",

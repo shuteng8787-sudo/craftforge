@@ -3893,6 +3893,655 @@
     {
       "schema_version": "openenv-dispatch-v2",
       "generator_version": "2.0",
+      "episode_id": "wf-dispatch-hard-20261225",
+      "seed": 20261225,
+      "difficulty": "hard",
+      "horizon_min": 480,
+      "technicians": [
+        {
+          "id": "T-01",
+          "skills": [
+            "electrical",
+            "hvac"
+          ],
+          "home_xy": [
+            6.1,
+            12.8
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-02",
+          "skills": [
+            "fiber",
+            "plumbing"
+          ],
+          "home_xy": [
+            9.0,
+            8.2
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": true
+        },
+        {
+          "id": "T-03",
+          "skills": [
+            "electrical"
+          ],
+          "home_xy": [
+            15.3,
+            14.1
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-04",
+          "skills": [
+            "plumbing"
+          ],
+          "home_xy": [
+            19.8,
+            8.8
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-05",
+          "skills": [
+            "hvac",
+            "plumbing"
+          ],
+          "home_xy": [
+            9.0,
+            18.9
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-06",
+          "skills": [
+            "fiber",
+            "plumbing"
+          ],
+          "home_xy": [
+            3.6,
+            0.1
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-07",
+          "skills": [
+            "hvac"
+          ],
+          "home_xy": [
+            11.4,
+            19.7
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-08",
+          "skills": [
+            "plumbing"
+          ],
+          "home_xy": [
+            14.2,
+            2.6
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-09",
+          "skills": [
+            "electrical",
+            "plumbing"
+          ],
+          "home_xy": [
+            18.3,
+            16.5
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-10",
+          "skills": [
+            "electrical",
+            "hvac"
+          ],
+          "home_xy": [
+            10.9,
+            14.7
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-11",
+          "skills": [
+            "electrical",
+            "fiber"
+          ],
+          "home_xy": [
+            4.3,
+            15.1
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-12",
+          "skills": [
+            "hvac"
+          ],
+          "home_xy": [
+            12.5,
+            2.3
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        }
+      ],
+      "work_orders": [
+        {
+          "id": "WO-001",
+          "required_skill": "electrical",
+          "xy": [
+            12.4,
+            14.9
+          ],
+          "arrival_min": 0,
+          "duration_min": 54,
+          "sla_due_min": 298,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-002",
+          "required_skill": "electrical",
+          "xy": [
+            6.0,
+            10.1
+          ],
+          "arrival_min": 58,
+          "duration_min": 79,
+          "sla_due_min": 198,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-003",
+          "required_skill": "electrical",
+          "xy": [
+            12.9,
+            6.7
+          ],
+          "arrival_min": 0,
+          "duration_min": 91,
+          "sla_due_min": 210,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-004",
+          "required_skill": "fiber",
+          "xy": [
+            19.8,
+            12.5
+          ],
+          "arrival_min": 0,
+          "duration_min": 85,
+          "sla_due_min": 188,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-005",
+          "required_skill": "plumbing",
+          "xy": [
+            7.6,
+            16.9
+          ],
+          "arrival_min": 0,
+          "duration_min": 90,
+          "sla_due_min": 293,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-006",
+          "required_skill": "fiber",
+          "xy": [
+            6.9,
+            2.0
+          ],
+          "arrival_min": 239,
+          "duration_min": 87,
+          "sla_due_min": 438,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-007",
+          "required_skill": "fiber",
+          "xy": [
+            19.5,
+            14.7
+          ],
+          "arrival_min": 101,
+          "duration_min": 40,
+          "sla_due_min": 196,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-008",
+          "required_skill": "hvac",
+          "xy": [
+            0.1,
+            19.1
+          ],
+          "arrival_min": 0,
+          "duration_min": 82,
+          "sla_due_min": 399,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-009",
+          "required_skill": "electrical",
+          "xy": [
+            10.7,
+            9.8
+          ],
+          "arrival_min": 60,
+          "duration_min": 95,
+          "sla_due_min": 277,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-010",
+          "required_skill": "fiber",
+          "xy": [
+            9.7,
+            6.4
+          ],
+          "arrival_min": 0,
+          "duration_min": 94,
+          "sla_due_min": 345,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-011",
+          "required_skill": "hvac",
+          "xy": [
+            14.3,
+            7.7
+          ],
+          "arrival_min": 240,
+          "duration_min": 36,
+          "sla_due_min": 356,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-012",
+          "required_skill": "electrical",
+          "xy": [
+            15.3,
+            7.9
+          ],
+          "arrival_min": 0,
+          "duration_min": 38,
+          "sla_due_min": 299,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-013",
+          "required_skill": "hvac",
+          "xy": [
+            15.1,
+            7.4
+          ],
+          "arrival_min": 0,
+          "duration_min": 47,
+          "sla_due_min": 192,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-014",
+          "required_skill": "fiber",
+          "xy": [
+            19.6,
+            11.3
+          ],
+          "arrival_min": 0,
+          "duration_min": 43,
+          "sla_due_min": 285,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-015",
+          "required_skill": "fiber",
+          "xy": [
+            19.9,
+            1.5
+          ],
+          "arrival_min": 0,
+          "duration_min": 45,
+          "sla_due_min": 217,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-016",
+          "required_skill": "fiber",
+          "xy": [
+            16.5,
+            2.0
+          ],
+          "arrival_min": 248,
+          "duration_min": 80,
+          "sla_due_min": 450,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-017",
+          "required_skill": "fiber",
+          "xy": [
+            13.6,
+            4.6
+          ],
+          "arrival_min": 0,
+          "duration_min": 62,
+          "sla_due_min": 319,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-018",
+          "required_skill": "fiber",
+          "xy": [
+            12.6,
+            10.9
+          ],
+          "arrival_min": 0,
+          "duration_min": 58,
+          "sla_due_min": 347,
+          "priority": "high",
+          "cancelled": true
+        },
+        {
+          "id": "WO-019",
+          "required_skill": "fiber",
+          "xy": [
+            14.8,
+            17.6
+          ],
+          "arrival_min": 0,
+          "duration_min": 59,
+          "sla_due_min": 405,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-020",
+          "required_skill": "plumbing",
+          "xy": [
+            9.6,
+            0.5
+          ],
+          "arrival_min": 0,
+          "duration_min": 41,
+          "sla_due_min": 341,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-021",
+          "required_skill": "hvac",
+          "xy": [
+            8.0,
+            16.3
+          ],
+          "arrival_min": 0,
+          "duration_min": 51,
+          "sla_due_min": 373,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-022",
+          "required_skill": "plumbing",
+          "xy": [
+            14.4,
+            1.8
+          ],
+          "arrival_min": 0,
+          "duration_min": 67,
+          "sla_due_min": 182,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-023",
+          "required_skill": "electrical",
+          "xy": [
+            8.2,
+            2.7
+          ],
+          "arrival_min": 0,
+          "duration_min": 36,
+          "sla_due_min": 136,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-024",
+          "required_skill": "fiber",
+          "xy": [
+            7.2,
+            4.8
+          ],
+          "arrival_min": 0,
+          "duration_min": 77,
+          "sla_due_min": 447,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-025",
+          "required_skill": "plumbing",
+          "xy": [
+            18.5,
+            3.2
+          ],
+          "arrival_min": 171,
+          "duration_min": 77,
+          "sla_due_min": 342,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-026",
+          "required_skill": "electrical",
+          "xy": [
+            1.2,
+            6.2
+          ],
+          "arrival_min": 0,
+          "duration_min": 95,
+          "sla_due_min": 376,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-027",
+          "required_skill": "plumbing",
+          "xy": [
+            13.5,
+            5.2
+          ],
+          "arrival_min": 0,
+          "duration_min": 86,
+          "sla_due_min": 240,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-028",
+          "required_skill": "electrical",
+          "xy": [
+            9.9,
+            13.3
+          ],
+          "arrival_min": 0,
+          "duration_min": 69,
+          "sla_due_min": 428,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-029",
+          "required_skill": "hvac",
+          "xy": [
+            12.3,
+            2.2
+          ],
+          "arrival_min": 12,
+          "duration_min": 37,
+          "sla_due_min": 98,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-030",
+          "required_skill": "fiber",
+          "xy": [
+            12.5,
+            11.8
+          ],
+          "arrival_min": 229,
+          "duration_min": 85,
+          "sla_due_min": 413,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-031",
+          "required_skill": "electrical",
+          "xy": [
+            1.5,
+            8.1
+          ],
+          "arrival_min": 126,
+          "duration_min": 90,
+          "sla_due_min": 339,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-032",
+          "required_skill": "hvac",
+          "xy": [
+            1.7,
+            3.3
+          ],
+          "arrival_min": 167,
+          "duration_min": 79,
+          "sla_due_min": 305,
+          "priority": "emergency",
+          "cancelled": true
+        },
+        {
+          "id": "WO-033",
+          "required_skill": "fiber",
+          "xy": [
+            6.2,
+            17.9
+          ],
+          "arrival_min": 0,
+          "duration_min": 36,
+          "sla_due_min": 253,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-034",
+          "required_skill": "hvac",
+          "xy": [
+            1.0,
+            3.5
+          ],
+          "arrival_min": 259,
+          "duration_min": 87,
+          "sla_due_min": 467,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-035",
+          "required_skill": "fiber",
+          "xy": [
+            17.1,
+            17.4
+          ],
+          "arrival_min": 0,
+          "duration_min": 63,
+          "sla_due_min": 368,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-036",
+          "required_skill": "plumbing",
+          "xy": [
+            9.0,
+            17.3
+          ],
+          "arrival_min": 82,
+          "duration_min": 83,
+          "sla_due_min": 264,
+          "priority": "emergency",
+          "cancelled": false
+        }
+      ],
+      "penalty_weights": {
+        "sla_breach": 25.0,
+        "uncompleted_job": 80.0,
+        "travel_per_km": 1.2,
+        "overtime_per_min": 0.8
+      }
+    },
+    {
+      "schema_version": "openenv-dispatch-v2",
+      "generator_version": "2.0",
       "episode_id": "wf-dispatch-hard-20261224",
       "seed": 20261224,
       "difficulty": "hard",
@@ -4525,654 +5174,6 @@
           "arrival_min": 0,
           "duration_min": 46,
           "sla_due_min": 164,
-          "priority": "normal",
-          "cancelled": false
-        }
-      ],
-      "penalty_weights": {
-        "sla_breach": 25.0,
-        "uncompleted_job": 80.0,
-        "travel_per_km": 1.2,
-        "overtime_per_min": 0.8
-      }
-    },
-    {
-      "schema_version": "openenv-dispatch-v2",
-      "generator_version": "2.0",
-      "episode_id": "wf-dispatch-hard-20261223",
-      "seed": 20261223,
-      "difficulty": "hard",
-      "horizon_min": 480,
-      "technicians": [
-        {
-          "id": "T-01",
-          "skills": [
-            "hvac"
-          ],
-          "home_xy": [
-            3.3,
-            11.1
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": true
-        },
-        {
-          "id": "T-02",
-          "skills": [
-            "hvac",
-            "plumbing"
-          ],
-          "home_xy": [
-            0.9,
-            6.0
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-03",
-          "skills": [
-            "hvac"
-          ],
-          "home_xy": [
-            18.9,
-            10.4
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-04",
-          "skills": [
-            "plumbing"
-          ],
-          "home_xy": [
-            1.5,
-            14.7
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-05",
-          "skills": [
-            "electrical",
-            "fiber"
-          ],
-          "home_xy": [
-            10.3,
-            1.9
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-06",
-          "skills": [
-            "hvac",
-            "plumbing"
-          ],
-          "home_xy": [
-            0.6,
-            19.4
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-07",
-          "skills": [
-            "electrical",
-            "fiber"
-          ],
-          "home_xy": [
-            5.1,
-            14.7
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-08",
-          "skills": [
-            "plumbing"
-          ],
-          "home_xy": [
-            10.5,
-            11.5
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": true
-        },
-        {
-          "id": "T-09",
-          "skills": [
-            "fiber"
-          ],
-          "home_xy": [
-            15.9,
-            4.7
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-10",
-          "skills": [
-            "fiber",
-            "hvac"
-          ],
-          "home_xy": [
-            12.2,
-            9.7
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-11",
-          "skills": [
-            "fiber"
-          ],
-          "home_xy": [
-            19.6,
-            13.5
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-12",
-          "skills": [
-            "electrical",
-            "hvac"
-          ],
-          "home_xy": [
-            14.3,
-            13.8
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        }
-      ],
-      "work_orders": [
-        {
-          "id": "WO-001",
-          "required_skill": "electrical",
-          "xy": [
-            10.2,
-            14.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 50,
-          "sla_due_min": 224,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-002",
-          "required_skill": "plumbing",
-          "xy": [
-            18.7,
-            3.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 62,
-          "sla_due_min": 407,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-003",
-          "required_skill": "fiber",
-          "xy": [
-            10.4,
-            0.3
-          ],
-          "arrival_min": 0,
-          "duration_min": 67,
-          "sla_due_min": 227,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-004",
-          "required_skill": "fiber",
-          "xy": [
-            13.9,
-            3.5
-          ],
-          "arrival_min": 0,
-          "duration_min": 42,
-          "sla_due_min": 266,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-005",
-          "required_skill": "hvac",
-          "xy": [
-            1.4,
-            2.8
-          ],
-          "arrival_min": 231,
-          "duration_min": 90,
-          "sla_due_min": 407,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-006",
-          "required_skill": "plumbing",
-          "xy": [
-            5.9,
-            13.3
-          ],
-          "arrival_min": 0,
-          "duration_min": 51,
-          "sla_due_min": 153,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-007",
-          "required_skill": "electrical",
-          "xy": [
-            7.6,
-            0.6
-          ],
-          "arrival_min": 0,
-          "duration_min": 91,
-          "sla_due_min": 415,
-          "priority": "normal",
-          "cancelled": true
-        },
-        {
-          "id": "WO-008",
-          "required_skill": "fiber",
-          "xy": [
-            11.7,
-            2.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 58,
-          "sla_due_min": 348,
-          "priority": "normal",
-          "cancelled": true
-        },
-        {
-          "id": "WO-009",
-          "required_skill": "electrical",
-          "xy": [
-            12.1,
-            6.7
-          ],
-          "arrival_min": 75,
-          "duration_min": 47,
-          "sla_due_min": 209,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-010",
-          "required_skill": "fiber",
-          "xy": [
-            11.0,
-            5.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 46,
-          "sla_due_min": 316,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-011",
-          "required_skill": "electrical",
-          "xy": [
-            2.7,
-            4.1
-          ],
-          "arrival_min": 0,
-          "duration_min": 62,
-          "sla_due_min": 365,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-012",
-          "required_skill": "electrical",
-          "xy": [
-            7.8,
-            19.9
-          ],
-          "arrival_min": 113,
-          "duration_min": 50,
-          "sla_due_min": 278,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-013",
-          "required_skill": "electrical",
-          "xy": [
-            7.3,
-            11.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 42,
-          "sla_due_min": 259,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-014",
-          "required_skill": "plumbing",
-          "xy": [
-            6.8,
-            15.1
-          ],
-          "arrival_min": 11,
-          "duration_min": 36,
-          "sla_due_min": 171,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-015",
-          "required_skill": "fiber",
-          "xy": [
-            15.4,
-            8.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 87,
-          "sla_due_min": 203,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-016",
-          "required_skill": "plumbing",
-          "xy": [
-            12.2,
-            15.1
-          ],
-          "arrival_min": 0,
-          "duration_min": 42,
-          "sla_due_min": 169,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-017",
-          "required_skill": "hvac",
-          "xy": [
-            3.3,
-            0.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 82,
-          "sla_due_min": 181,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-018",
-          "required_skill": "plumbing",
-          "xy": [
-            11.0,
-            18.8
-          ],
-          "arrival_min": 34,
-          "duration_min": 51,
-          "sla_due_min": 141,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-019",
-          "required_skill": "hvac",
-          "xy": [
-            9.7,
-            3.1
-          ],
-          "arrival_min": 0,
-          "duration_min": 54,
-          "sla_due_min": 412,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-020",
-          "required_skill": "plumbing",
-          "xy": [
-            5.4,
-            7.4
-          ],
-          "arrival_min": 0,
-          "duration_min": 63,
-          "sla_due_min": 204,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-021",
-          "required_skill": "hvac",
-          "xy": [
-            6.0,
-            3.9
-          ],
-          "arrival_min": 120,
-          "duration_min": 91,
-          "sla_due_min": 285,
-          "priority": "emergency",
-          "cancelled": true
-        },
-        {
-          "id": "WO-022",
-          "required_skill": "plumbing",
-          "xy": [
-            17.2,
-            18.0
-          ],
-          "arrival_min": 198,
-          "duration_min": 54,
-          "sla_due_min": 309,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-023",
-          "required_skill": "fiber",
-          "xy": [
-            6.4,
-            11.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 81,
-          "sla_due_min": 198,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-024",
-          "required_skill": "hvac",
-          "xy": [
-            1.1,
-            9.6
-          ],
-          "arrival_min": 0,
-          "duration_min": 66,
-          "sla_due_min": 159,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-025",
-          "required_skill": "hvac",
-          "xy": [
-            3.0,
-            8.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 36,
-          "sla_due_min": 354,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-026",
-          "required_skill": "hvac",
-          "xy": [
-            5.7,
-            5.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 85,
-          "sla_due_min": 265,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-027",
-          "required_skill": "hvac",
-          "xy": [
-            13.8,
-            1.3
-          ],
-          "arrival_min": 0,
-          "duration_min": 90,
-          "sla_due_min": 420,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-028",
-          "required_skill": "electrical",
-          "xy": [
-            4.7,
-            11.4
-          ],
-          "arrival_min": 0,
-          "duration_min": 76,
-          "sla_due_min": 286,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-029",
-          "required_skill": "fiber",
-          "xy": [
-            6.4,
-            4.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 50,
-          "sla_due_min": 264,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-030",
-          "required_skill": "electrical",
-          "xy": [
-            15.9,
-            15.5
-          ],
-          "arrival_min": 259,
-          "duration_min": 35,
-          "sla_due_min": 421,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-031",
-          "required_skill": "fiber",
-          "xy": [
-            11.3,
-            5.8
-          ],
-          "arrival_min": 247,
-          "duration_min": 36,
-          "sla_due_min": 393,
-          "priority": "emergency",
-          "cancelled": true
-        },
-        {
-          "id": "WO-032",
-          "required_skill": "electrical",
-          "xy": [
-            19.8,
-            18.1
-          ],
-          "arrival_min": 0,
-          "duration_min": 88,
-          "sla_due_min": 288,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-033",
-          "required_skill": "plumbing",
-          "xy": [
-            7.4,
-            4.4
-          ],
-          "arrival_min": 22,
-          "duration_min": 36,
-          "sla_due_min": 173,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-034",
-          "required_skill": "hvac",
-          "xy": [
-            18.9,
-            18.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 35,
-          "sla_due_min": 252,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-035",
-          "required_skill": "plumbing",
-          "xy": [
-            14.8,
-            18.1
-          ],
-          "arrival_min": 0,
-          "duration_min": 61,
-          "sla_due_min": 234,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-036",
-          "required_skill": "electrical",
-          "xy": [
-            17.0,
-            16.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 89,
-          "sla_due_min": 226,
           "priority": "normal",
           "cancelled": false
         }
@@ -9074,6 +9075,655 @@
     {
       "schema_version": "openenv-dispatch-v2",
       "generator_version": "2.0",
+      "episode_id": "wf-dispatch-hard-20261225",
+      "seed": 20261225,
+      "difficulty": "hard",
+      "horizon_min": 480,
+      "technicians": [
+        {
+          "id": "T-01",
+          "skills": [
+            "electrical",
+            "hvac"
+          ],
+          "home_xy": [
+            6.1,
+            12.8
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-02",
+          "skills": [
+            "fiber",
+            "plumbing"
+          ],
+          "home_xy": [
+            9.0,
+            8.2
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": true
+        },
+        {
+          "id": "T-03",
+          "skills": [
+            "electrical"
+          ],
+          "home_xy": [
+            15.3,
+            14.1
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-04",
+          "skills": [
+            "plumbing"
+          ],
+          "home_xy": [
+            19.8,
+            8.8
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-05",
+          "skills": [
+            "hvac",
+            "plumbing"
+          ],
+          "home_xy": [
+            9.0,
+            18.9
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-06",
+          "skills": [
+            "fiber",
+            "plumbing"
+          ],
+          "home_xy": [
+            3.6,
+            0.1
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-07",
+          "skills": [
+            "hvac"
+          ],
+          "home_xy": [
+            11.4,
+            19.7
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-08",
+          "skills": [
+            "plumbing"
+          ],
+          "home_xy": [
+            14.2,
+            2.6
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-09",
+          "skills": [
+            "electrical",
+            "plumbing"
+          ],
+          "home_xy": [
+            18.3,
+            16.5
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-10",
+          "skills": [
+            "electrical",
+            "hvac"
+          ],
+          "home_xy": [
+            10.9,
+            14.7
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-11",
+          "skills": [
+            "electrical",
+            "fiber"
+          ],
+          "home_xy": [
+            4.3,
+            15.1
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        },
+        {
+          "id": "T-12",
+          "skills": [
+            "hvac"
+          ],
+          "home_xy": [
+            12.5,
+            2.3
+          ],
+          "shift_start": 0,
+          "shift_end": 480,
+          "absent": false
+        }
+      ],
+      "work_orders": [
+        {
+          "id": "WO-001",
+          "required_skill": "electrical",
+          "xy": [
+            12.4,
+            14.9
+          ],
+          "arrival_min": 0,
+          "duration_min": 54,
+          "sla_due_min": 298,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-002",
+          "required_skill": "electrical",
+          "xy": [
+            6.0,
+            10.1
+          ],
+          "arrival_min": 58,
+          "duration_min": 79,
+          "sla_due_min": 198,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-003",
+          "required_skill": "electrical",
+          "xy": [
+            12.9,
+            6.7
+          ],
+          "arrival_min": 0,
+          "duration_min": 91,
+          "sla_due_min": 210,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-004",
+          "required_skill": "fiber",
+          "xy": [
+            19.8,
+            12.5
+          ],
+          "arrival_min": 0,
+          "duration_min": 85,
+          "sla_due_min": 188,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-005",
+          "required_skill": "plumbing",
+          "xy": [
+            7.6,
+            16.9
+          ],
+          "arrival_min": 0,
+          "duration_min": 90,
+          "sla_due_min": 293,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-006",
+          "required_skill": "fiber",
+          "xy": [
+            6.9,
+            2.0
+          ],
+          "arrival_min": 239,
+          "duration_min": 87,
+          "sla_due_min": 438,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-007",
+          "required_skill": "fiber",
+          "xy": [
+            19.5,
+            14.7
+          ],
+          "arrival_min": 101,
+          "duration_min": 40,
+          "sla_due_min": 196,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-008",
+          "required_skill": "hvac",
+          "xy": [
+            0.1,
+            19.1
+          ],
+          "arrival_min": 0,
+          "duration_min": 82,
+          "sla_due_min": 399,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-009",
+          "required_skill": "electrical",
+          "xy": [
+            10.7,
+            9.8
+          ],
+          "arrival_min": 60,
+          "duration_min": 95,
+          "sla_due_min": 277,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-010",
+          "required_skill": "fiber",
+          "xy": [
+            9.7,
+            6.4
+          ],
+          "arrival_min": 0,
+          "duration_min": 94,
+          "sla_due_min": 345,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-011",
+          "required_skill": "hvac",
+          "xy": [
+            14.3,
+            7.7
+          ],
+          "arrival_min": 240,
+          "duration_min": 36,
+          "sla_due_min": 356,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-012",
+          "required_skill": "electrical",
+          "xy": [
+            15.3,
+            7.9
+          ],
+          "arrival_min": 0,
+          "duration_min": 38,
+          "sla_due_min": 299,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-013",
+          "required_skill": "hvac",
+          "xy": [
+            15.1,
+            7.4
+          ],
+          "arrival_min": 0,
+          "duration_min": 47,
+          "sla_due_min": 192,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-014",
+          "required_skill": "fiber",
+          "xy": [
+            19.6,
+            11.3
+          ],
+          "arrival_min": 0,
+          "duration_min": 43,
+          "sla_due_min": 285,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-015",
+          "required_skill": "fiber",
+          "xy": [
+            19.9,
+            1.5
+          ],
+          "arrival_min": 0,
+          "duration_min": 45,
+          "sla_due_min": 217,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-016",
+          "required_skill": "fiber",
+          "xy": [
+            16.5,
+            2.0
+          ],
+          "arrival_min": 248,
+          "duration_min": 80,
+          "sla_due_min": 450,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-017",
+          "required_skill": "fiber",
+          "xy": [
+            13.6,
+            4.6
+          ],
+          "arrival_min": 0,
+          "duration_min": 62,
+          "sla_due_min": 319,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-018",
+          "required_skill": "fiber",
+          "xy": [
+            12.6,
+            10.9
+          ],
+          "arrival_min": 0,
+          "duration_min": 58,
+          "sla_due_min": 347,
+          "priority": "high",
+          "cancelled": true
+        },
+        {
+          "id": "WO-019",
+          "required_skill": "fiber",
+          "xy": [
+            14.8,
+            17.6
+          ],
+          "arrival_min": 0,
+          "duration_min": 59,
+          "sla_due_min": 405,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-020",
+          "required_skill": "plumbing",
+          "xy": [
+            9.6,
+            0.5
+          ],
+          "arrival_min": 0,
+          "duration_min": 41,
+          "sla_due_min": 341,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-021",
+          "required_skill": "hvac",
+          "xy": [
+            8.0,
+            16.3
+          ],
+          "arrival_min": 0,
+          "duration_min": 51,
+          "sla_due_min": 373,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-022",
+          "required_skill": "plumbing",
+          "xy": [
+            14.4,
+            1.8
+          ],
+          "arrival_min": 0,
+          "duration_min": 67,
+          "sla_due_min": 182,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-023",
+          "required_skill": "electrical",
+          "xy": [
+            8.2,
+            2.7
+          ],
+          "arrival_min": 0,
+          "duration_min": 36,
+          "sla_due_min": 136,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-024",
+          "required_skill": "fiber",
+          "xy": [
+            7.2,
+            4.8
+          ],
+          "arrival_min": 0,
+          "duration_min": 77,
+          "sla_due_min": 447,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-025",
+          "required_skill": "plumbing",
+          "xy": [
+            18.5,
+            3.2
+          ],
+          "arrival_min": 171,
+          "duration_min": 77,
+          "sla_due_min": 342,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-026",
+          "required_skill": "electrical",
+          "xy": [
+            1.2,
+            6.2
+          ],
+          "arrival_min": 0,
+          "duration_min": 95,
+          "sla_due_min": 376,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-027",
+          "required_skill": "plumbing",
+          "xy": [
+            13.5,
+            5.2
+          ],
+          "arrival_min": 0,
+          "duration_min": 86,
+          "sla_due_min": 240,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-028",
+          "required_skill": "electrical",
+          "xy": [
+            9.9,
+            13.3
+          ],
+          "arrival_min": 0,
+          "duration_min": 69,
+          "sla_due_min": 428,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-029",
+          "required_skill": "hvac",
+          "xy": [
+            12.3,
+            2.2
+          ],
+          "arrival_min": 12,
+          "duration_min": 37,
+          "sla_due_min": 98,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-030",
+          "required_skill": "fiber",
+          "xy": [
+            12.5,
+            11.8
+          ],
+          "arrival_min": 229,
+          "duration_min": 85,
+          "sla_due_min": 413,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-031",
+          "required_skill": "electrical",
+          "xy": [
+            1.5,
+            8.1
+          ],
+          "arrival_min": 126,
+          "duration_min": 90,
+          "sla_due_min": 339,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-032",
+          "required_skill": "hvac",
+          "xy": [
+            1.7,
+            3.3
+          ],
+          "arrival_min": 167,
+          "duration_min": 79,
+          "sla_due_min": 305,
+          "priority": "emergency",
+          "cancelled": true
+        },
+        {
+          "id": "WO-033",
+          "required_skill": "fiber",
+          "xy": [
+            6.2,
+            17.9
+          ],
+          "arrival_min": 0,
+          "duration_min": 36,
+          "sla_due_min": 253,
+          "priority": "normal",
+          "cancelled": false
+        },
+        {
+          "id": "WO-034",
+          "required_skill": "hvac",
+          "xy": [
+            1.0,
+            3.5
+          ],
+          "arrival_min": 259,
+          "duration_min": 87,
+          "sla_due_min": 467,
+          "priority": "emergency",
+          "cancelled": false
+        },
+        {
+          "id": "WO-035",
+          "required_skill": "fiber",
+          "xy": [
+            17.1,
+            17.4
+          ],
+          "arrival_min": 0,
+          "duration_min": 63,
+          "sla_due_min": 368,
+          "priority": "high",
+          "cancelled": false
+        },
+        {
+          "id": "WO-036",
+          "required_skill": "plumbing",
+          "xy": [
+            9.0,
+            17.3
+          ],
+          "arrival_min": 82,
+          "duration_min": 83,
+          "sla_due_min": 264,
+          "priority": "emergency",
+          "cancelled": false
+        }
+      ],
+      "penalty_weights": {
+        "sla_breach": 25.0,
+        "uncompleted_job": 80.0,
+        "travel_per_km": 1.2,
+        "overtime_per_min": 0.8
+      }
+    },
+    {
+      "schema_version": "openenv-dispatch-v2",
+      "generator_version": "2.0",
       "episode_id": "wf-dispatch-hard-20261224",
       "seed": 20261224,
       "difficulty": "hard",
@@ -9706,654 +10356,6 @@
           "arrival_min": 0,
           "duration_min": 46,
           "sla_due_min": 164,
-          "priority": "normal",
-          "cancelled": false
-        }
-      ],
-      "penalty_weights": {
-        "sla_breach": 25.0,
-        "uncompleted_job": 80.0,
-        "travel_per_km": 1.2,
-        "overtime_per_min": 0.8
-      }
-    },
-    {
-      "schema_version": "openenv-dispatch-v2",
-      "generator_version": "2.0",
-      "episode_id": "wf-dispatch-hard-20261223",
-      "seed": 20261223,
-      "difficulty": "hard",
-      "horizon_min": 480,
-      "technicians": [
-        {
-          "id": "T-01",
-          "skills": [
-            "hvac"
-          ],
-          "home_xy": [
-            3.3,
-            11.1
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": true
-        },
-        {
-          "id": "T-02",
-          "skills": [
-            "hvac",
-            "plumbing"
-          ],
-          "home_xy": [
-            0.9,
-            6.0
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-03",
-          "skills": [
-            "hvac"
-          ],
-          "home_xy": [
-            18.9,
-            10.4
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-04",
-          "skills": [
-            "plumbing"
-          ],
-          "home_xy": [
-            1.5,
-            14.7
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-05",
-          "skills": [
-            "electrical",
-            "fiber"
-          ],
-          "home_xy": [
-            10.3,
-            1.9
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-06",
-          "skills": [
-            "hvac",
-            "plumbing"
-          ],
-          "home_xy": [
-            0.6,
-            19.4
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-07",
-          "skills": [
-            "electrical",
-            "fiber"
-          ],
-          "home_xy": [
-            5.1,
-            14.7
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-08",
-          "skills": [
-            "plumbing"
-          ],
-          "home_xy": [
-            10.5,
-            11.5
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": true
-        },
-        {
-          "id": "T-09",
-          "skills": [
-            "fiber"
-          ],
-          "home_xy": [
-            15.9,
-            4.7
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-10",
-          "skills": [
-            "fiber",
-            "hvac"
-          ],
-          "home_xy": [
-            12.2,
-            9.7
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-11",
-          "skills": [
-            "fiber"
-          ],
-          "home_xy": [
-            19.6,
-            13.5
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        },
-        {
-          "id": "T-12",
-          "skills": [
-            "electrical",
-            "hvac"
-          ],
-          "home_xy": [
-            14.3,
-            13.8
-          ],
-          "shift_start": 0,
-          "shift_end": 480,
-          "absent": false
-        }
-      ],
-      "work_orders": [
-        {
-          "id": "WO-001",
-          "required_skill": "electrical",
-          "xy": [
-            10.2,
-            14.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 50,
-          "sla_due_min": 224,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-002",
-          "required_skill": "plumbing",
-          "xy": [
-            18.7,
-            3.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 62,
-          "sla_due_min": 407,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-003",
-          "required_skill": "fiber",
-          "xy": [
-            10.4,
-            0.3
-          ],
-          "arrival_min": 0,
-          "duration_min": 67,
-          "sla_due_min": 227,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-004",
-          "required_skill": "fiber",
-          "xy": [
-            13.9,
-            3.5
-          ],
-          "arrival_min": 0,
-          "duration_min": 42,
-          "sla_due_min": 266,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-005",
-          "required_skill": "hvac",
-          "xy": [
-            1.4,
-            2.8
-          ],
-          "arrival_min": 231,
-          "duration_min": 90,
-          "sla_due_min": 407,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-006",
-          "required_skill": "plumbing",
-          "xy": [
-            5.9,
-            13.3
-          ],
-          "arrival_min": 0,
-          "duration_min": 51,
-          "sla_due_min": 153,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-007",
-          "required_skill": "electrical",
-          "xy": [
-            7.6,
-            0.6
-          ],
-          "arrival_min": 0,
-          "duration_min": 91,
-          "sla_due_min": 415,
-          "priority": "normal",
-          "cancelled": true
-        },
-        {
-          "id": "WO-008",
-          "required_skill": "fiber",
-          "xy": [
-            11.7,
-            2.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 58,
-          "sla_due_min": 348,
-          "priority": "normal",
-          "cancelled": true
-        },
-        {
-          "id": "WO-009",
-          "required_skill": "electrical",
-          "xy": [
-            12.1,
-            6.7
-          ],
-          "arrival_min": 75,
-          "duration_min": 47,
-          "sla_due_min": 209,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-010",
-          "required_skill": "fiber",
-          "xy": [
-            11.0,
-            5.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 46,
-          "sla_due_min": 316,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-011",
-          "required_skill": "electrical",
-          "xy": [
-            2.7,
-            4.1
-          ],
-          "arrival_min": 0,
-          "duration_min": 62,
-          "sla_due_min": 365,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-012",
-          "required_skill": "electrical",
-          "xy": [
-            7.8,
-            19.9
-          ],
-          "arrival_min": 113,
-          "duration_min": 50,
-          "sla_due_min": 278,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-013",
-          "required_skill": "electrical",
-          "xy": [
-            7.3,
-            11.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 42,
-          "sla_due_min": 259,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-014",
-          "required_skill": "plumbing",
-          "xy": [
-            6.8,
-            15.1
-          ],
-          "arrival_min": 11,
-          "duration_min": 36,
-          "sla_due_min": 171,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-015",
-          "required_skill": "fiber",
-          "xy": [
-            15.4,
-            8.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 87,
-          "sla_due_min": 203,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-016",
-          "required_skill": "plumbing",
-          "xy": [
-            12.2,
-            15.1
-          ],
-          "arrival_min": 0,
-          "duration_min": 42,
-          "sla_due_min": 169,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-017",
-          "required_skill": "hvac",
-          "xy": [
-            3.3,
-            0.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 82,
-          "sla_due_min": 181,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-018",
-          "required_skill": "plumbing",
-          "xy": [
-            11.0,
-            18.8
-          ],
-          "arrival_min": 34,
-          "duration_min": 51,
-          "sla_due_min": 141,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-019",
-          "required_skill": "hvac",
-          "xy": [
-            9.7,
-            3.1
-          ],
-          "arrival_min": 0,
-          "duration_min": 54,
-          "sla_due_min": 412,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-020",
-          "required_skill": "plumbing",
-          "xy": [
-            5.4,
-            7.4
-          ],
-          "arrival_min": 0,
-          "duration_min": 63,
-          "sla_due_min": 204,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-021",
-          "required_skill": "hvac",
-          "xy": [
-            6.0,
-            3.9
-          ],
-          "arrival_min": 120,
-          "duration_min": 91,
-          "sla_due_min": 285,
-          "priority": "emergency",
-          "cancelled": true
-        },
-        {
-          "id": "WO-022",
-          "required_skill": "plumbing",
-          "xy": [
-            17.2,
-            18.0
-          ],
-          "arrival_min": 198,
-          "duration_min": 54,
-          "sla_due_min": 309,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-023",
-          "required_skill": "fiber",
-          "xy": [
-            6.4,
-            11.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 81,
-          "sla_due_min": 198,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-024",
-          "required_skill": "hvac",
-          "xy": [
-            1.1,
-            9.6
-          ],
-          "arrival_min": 0,
-          "duration_min": 66,
-          "sla_due_min": 159,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-025",
-          "required_skill": "hvac",
-          "xy": [
-            3.0,
-            8.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 36,
-          "sla_due_min": 354,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-026",
-          "required_skill": "hvac",
-          "xy": [
-            5.7,
-            5.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 85,
-          "sla_due_min": 265,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-027",
-          "required_skill": "hvac",
-          "xy": [
-            13.8,
-            1.3
-          ],
-          "arrival_min": 0,
-          "duration_min": 90,
-          "sla_due_min": 420,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-028",
-          "required_skill": "electrical",
-          "xy": [
-            4.7,
-            11.4
-          ],
-          "arrival_min": 0,
-          "duration_min": 76,
-          "sla_due_min": 286,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-029",
-          "required_skill": "fiber",
-          "xy": [
-            6.4,
-            4.2
-          ],
-          "arrival_min": 0,
-          "duration_min": 50,
-          "sla_due_min": 264,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-030",
-          "required_skill": "electrical",
-          "xy": [
-            15.9,
-            15.5
-          ],
-          "arrival_min": 259,
-          "duration_min": 35,
-          "sla_due_min": 421,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-031",
-          "required_skill": "fiber",
-          "xy": [
-            11.3,
-            5.8
-          ],
-          "arrival_min": 247,
-          "duration_min": 36,
-          "sla_due_min": 393,
-          "priority": "emergency",
-          "cancelled": true
-        },
-        {
-          "id": "WO-032",
-          "required_skill": "electrical",
-          "xy": [
-            19.8,
-            18.1
-          ],
-          "arrival_min": 0,
-          "duration_min": 88,
-          "sla_due_min": 288,
-          "priority": "high",
-          "cancelled": false
-        },
-        {
-          "id": "WO-033",
-          "required_skill": "plumbing",
-          "xy": [
-            7.4,
-            4.4
-          ],
-          "arrival_min": 22,
-          "duration_min": 36,
-          "sla_due_min": 173,
-          "priority": "emergency",
-          "cancelled": false
-        },
-        {
-          "id": "WO-034",
-          "required_skill": "hvac",
-          "xy": [
-            18.9,
-            18.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 35,
-          "sla_due_min": 252,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-035",
-          "required_skill": "plumbing",
-          "xy": [
-            14.8,
-            18.1
-          ],
-          "arrival_min": 0,
-          "duration_min": 61,
-          "sla_due_min": 234,
-          "priority": "normal",
-          "cancelled": false
-        },
-        {
-          "id": "WO-036",
-          "required_skill": "electrical",
-          "xy": [
-            17.0,
-            16.0
-          ],
-          "arrival_min": 0,
-          "duration_min": 89,
-          "sla_due_min": 226,
           "priority": "normal",
           "cancelled": false
         }
