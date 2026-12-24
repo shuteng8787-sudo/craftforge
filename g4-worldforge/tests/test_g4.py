@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import importlib.util
+import json
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -75,6 +77,25 @@ class TestG4WorldForge(unittest.TestCase):
         b = sim.benchmark_episode(ep)
         self.assertEqual(b["online_urgent_nearest"]["uncompleted"], 1)
         self.assertEqual(b["online_urgent_nearest"]["completed"], 0)
+
+    def test_shanghai_midnight_rollover_generates_next_day_seed(self) -> None:
+        orig_data_dir = col.DATA_DIR
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp_dir = Path(tmp)
+                col.DATA_DIR = tmp_dir
+                day1 = col.build_archive(now_utc=datetime(2026, 12, 23, 11, 0, tzinfo=timezone.utc))
+                self.assertEqual(day1["index"]["episodes_count"], 15)
+                self.assertIn(20261223, [e["seed"] for e in day1["index"]["episodes"]])
+                (tmp_dir / "episodes_index.json").write_text(
+                    json.dumps(day1["index"], ensure_ascii=False, indent=2), encoding="utf-8"
+                )
+                day2 = col.build_archive(now_utc=datetime(2026, 12, 23, 17, 5, tzinfo=timezone.utc))
+                seeds2 = [e["seed"] for e in day2["index"]["episodes"]]
+                self.assertIn(20261224, seeds2)
+                self.assertEqual(day2["index"]["episodes_count"], 16)
+        finally:
+            col.DATA_DIR = orig_data_dir
 
 
 if __name__ == "__main__":

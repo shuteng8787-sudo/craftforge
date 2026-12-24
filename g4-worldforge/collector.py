@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +14,7 @@ if hasattr(sys.stdout, "reconfigure"):
 HERE = Path(__file__).resolve().parent
 DATA_DIR = HERE / "data"
 ARCHIVE_CAP = 60
+SHANGHAI_TZ = timezone(timedelta(hours=8))
 
 sys.path.insert(0, str(HERE))
 import simulator  # noqa: E402
@@ -21,6 +22,8 @@ import simulator  # noqa: E402
 
 def build_archive(target_new_seed: int | None = None, now_utc: datetime | None = None) -> dict[str, Any]:
     ref = now_utc or datetime.now(timezone.utc)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=timezone.utc)
     idx_file = DATA_DIR / "episodes_index.json"
     existing: list[dict[str, Any]] = []
     hist_summary: dict[str, Any] = {"total_unique_hard_seen": 0, "generator_version": simulator.GENERATOR_VERSION}
@@ -45,7 +48,7 @@ def build_archive(target_new_seed: int | None = None, now_utc: datetime | None =
                 by_id[str(e["episode_id"])] = e
 
     fixed_seeds = [(1001 + i, "hard" if i < 10 else "standard") for i in range(14)]
-    day_seed = target_new_seed if target_new_seed is not None else int(ref.strftime("%Y%m%d"))
+    day_seed = target_new_seed if target_new_seed is not None else int(ref.astimezone(SHANGHAI_TZ).strftime("%Y%m%d"))
     all_seeds = fixed_seeds + [(day_seed, "hard")]
 
     generated_map: dict[int, dict[str, Any]] = {}
@@ -72,7 +75,7 @@ def build_archive(target_new_seed: int | None = None, now_utc: datetime | None =
         "index": {
             "schema_version": "g4-worldforge-index-v2",
             "generator_version": simulator.GENERATOR_VERSION,
-            "generated_at": ref.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "generated_at": ref.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "archive_cap": ARCHIVE_CAP,
             "episodes_count": len(ordered),
             "hard_instances_count": hard_count,
