@@ -76,6 +76,43 @@ function parseRFC4180CSV(text) {
   });
   return { headers, records };
 }
+function loadLocalFileToTextarea(ev, targetId, cb) {
+  const file = ev.target.files?.[0]; if (!file) return;
+  file.text().then(txt => {
+    const el = document.getElementById(targetId);
+    if (el) el.value = txt;
+    if (typeof cb === 'function') cb();
+  });
+}
+function bindDropZone(targetId, cb) {
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  el.addEventListener('dragover', e => { e.preventDefault(); el.style.borderColor = '#34d399'; });
+  el.addEventListener('dragleave', () => { el.style.borderColor = ''; });
+  el.addEventListener('drop', e => {
+    e.preventDefault(); el.style.borderColor = '';
+    const file = e.dataTransfer?.files?.[0]; if (!file) return;
+    file.text().then(txt => { el.value = txt; if (typeof cb === 'function') cb(); });
+  });
+}
+const CF_I18N = {
+  en: { privacy: '100% Browser-Local · Zero Bytes Uploaded · Not CPA, tax, or legal advice.', run_rec: 'Reconcile Now', run_qa: 'Run QA & Delta', run_cut: 'Run Optimizer', upload_hint: 'Drop or pick real local file' },
+  zh: { privacy: '100% 浏览器本地运行 · 零字节上传 · 不构成会计、税务或法律建议。', run_rec: '立即对账', run_qa: '运行 QA 与增量提取', run_cut: '运行排料优化', upload_hint: '拖入或选择本地真实文件' },
+  de: { privacy: '100% lokal im Browser · 0 Bytes hochgeladen · Keine Steuer- oder Rechtsberatung.', run_rec: 'Jetzt abgleichen', run_qa: 'QA & Delta prüfen', run_cut: 'Zuschnitt optimieren', upload_hint: 'Lokale Datei ziehen oder wählen' },
+  fr: { privacy: '100% local dans le navigateur · 0 octet envoyé · Pas un conseil comptable ou juridique.', run_rec: 'Rapprocher', run_qa: 'Lancer QA & Delta', run_cut: 'Optimiser la découpe', upload_hint: 'Déposer ou choisir un fichier local' },
+  ja: { privacy: '100%ブラウザ内処理・アップロード0バイト・税務/会計/法律助言ではありません。', run_rec: '照合を実行', run_qa: 'QA・差分チェック実行', run_cut: '板取り最適化を実行', upload_hint: 'ローカルファイルをドロップまたは選択' },
+};
+function applyCraftLang(lang) {
+  const l = CF_I18N[lang] ? lang : 'en';
+  localStorage.setItem('craftforge_lang', l);
+  document.documentElement.lang = l;
+  const sel = document.getElementById('cfLangSel'); if (sel) sel.value = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (CF_I18N[l][k]) el.textContent = CF_I18N[l][k];
+  });
+}
+document.addEventListener('DOMContentLoaded', () => applyCraftLang(localStorage.getItem('craftforge_lang') || 'en'));
 </script>
 </head>
 <body>
@@ -87,6 +124,9 @@ function parseRFC4180CSV(text) {
       <a href="lorebridge/index.html">#23 LoreBridge</a>
       <a href="worldforge/index.html">#24 WorldForge</a>
       <a href="offcutmind/index.html">#25 OffcutMind</a>
+      <select id="cfLangSel" aria-label="Language" onchange="applyCraftLang(this.value)" style="width:auto;padding:3px 8px;font-size:0.8rem">
+        <option value="en">EN</option><option value="zh">中文</option><option value="de">DE</option><option value="fr">FR</option><option value="ja">日本語</option>
+      </select>
     </nav>
   </div>
 </header>
@@ -126,7 +166,7 @@ function parseRFC4180CSV(text) {
   </div>
 </div>
 </main>
-<footer>CraftForge — Independent Layer-1 Sandbox. Zero-token deterministic utilities running 100% locally in your browser. Not CPA, tax, or legal advice.</footer>
+<footer>CraftForge — Independent Layer-1 Sandbox. <span data-i18n="privacy">100% Browser-Local · Zero Bytes Uploaded · Not CPA, tax, or legal advice.</span></footer>
 
 </body>
 </html>

@@ -85,6 +85,43 @@ function parseRFC4180CSV(text) {
   });
   return { headers, records };
 }
+function loadLocalFileToTextarea(ev, targetId, cb) {
+  const file = ev.target.files?.[0]; if (!file) return;
+  file.text().then(txt => {
+    const el = document.getElementById(targetId);
+    if (el) el.value = txt;
+    if (typeof cb === 'function') cb();
+  });
+}
+function bindDropZone(targetId, cb) {
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  el.addEventListener('dragover', e => { e.preventDefault(); el.style.borderColor = '#34d399'; });
+  el.addEventListener('dragleave', () => { el.style.borderColor = ''; });
+  el.addEventListener('drop', e => {
+    e.preventDefault(); el.style.borderColor = '';
+    const file = e.dataTransfer?.files?.[0]; if (!file) return;
+    file.text().then(txt => { el.value = txt; if (typeof cb === 'function') cb(); });
+  });
+}
+const CF_I18N = {
+  en: { privacy: '100% Browser-Local · Zero Bytes Uploaded · Not CPA, tax, or legal advice.', run_rec: 'Reconcile Now', run_qa: 'Run QA & Delta', run_cut: 'Run Optimizer', upload_hint: 'Drop or pick real local file' },
+  zh: { privacy: '100% 浏览器本地运行 · 零字节上传 · 不构成会计、税务或法律建议。', run_rec: '立即对账', run_qa: '运行 QA 与增量提取', run_cut: '运行排料优化', upload_hint: '拖入或选择本地真实文件' },
+  de: { privacy: '100% lokal im Browser · 0 Bytes hochgeladen · Keine Steuer- oder Rechtsberatung.', run_rec: 'Jetzt abgleichen', run_qa: 'QA & Delta prüfen', run_cut: 'Zuschnitt optimieren', upload_hint: 'Lokale Datei ziehen oder wählen' },
+  fr: { privacy: '100% local dans le navigateur · 0 octet envoyé · Pas un conseil comptable ou juridique.', run_rec: 'Rapprocher', run_qa: 'Lancer QA & Delta', run_cut: 'Optimiser la découpe', upload_hint: 'Déposer ou choisir un fichier local' },
+  ja: { privacy: '100%ブラウザ内処理・アップロード0バイト・税務/会計/法律助言ではありません。', run_rec: '照合を実行', run_qa: 'QA・差分チェック実行', run_cut: '板取り最適化を実行', upload_hint: 'ローカルファイルをドロップまたは選択' },
+};
+function applyCraftLang(lang) {
+  const l = CF_I18N[lang] ? lang : 'en';
+  localStorage.setItem('craftforge_lang', l);
+  document.documentElement.lang = l;
+  const sel = document.getElementById('cfLangSel'); if (sel) sel.value = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (CF_I18N[l][k]) el.textContent = CF_I18N[l][k];
+  });
+}
+document.addEventListener('DOMContentLoaded', () => applyCraftLang(localStorage.getItem('craftforge_lang') || 'en'));
 """
 
 
@@ -117,11 +154,14 @@ def _shell(title: str, desc: str, rel_root: str, body_html: str, extra_js: str =
       <a href="{rel_root}lorebridge/index.html">#23 LoreBridge</a>
       <a href="{rel_root}worldforge/index.html">#24 WorldForge</a>
       <a href="{rel_root}offcutmind/index.html">#25 OffcutMind</a>
+      <select id="cfLangSel" aria-label="Language" onchange="applyCraftLang(this.value)" style="width:auto;padding:3px 8px;font-size:0.8rem">
+        <option value="en">EN</option><option value="zh">中文</option><option value="de">DE</option><option value="fr">FR</option><option value="ja">日本語</option>
+      </select>
     </nav>
   </div>
 </header>
 <main>{body_html}</main>
-<footer>CraftForge — Independent Layer-1 Sandbox. Zero-token deterministic utilities running 100% locally in your browser. Not CPA, tax, or legal advice.</footer>
+<footer>CraftForge — Independent Layer-1 Sandbox. <span data-i18n="privacy">100% Browser-Local · Zero Bytes Uploaded · Not CPA, tax, or legal advice.</span></footer>
 {f'<script>{extra_js}</script>' if extra_js else ''}
 </body>
 </html>
@@ -309,23 +349,25 @@ function exportDisc() {{
   const csv = ['kind,id,date,amount,detail'].concat(lastDiscrepancies.map(r=>r.map(x=>`"${{String(x).replace(/"/g,'""')}}"`).join(','))).join('\\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{{type:'text/csv'}})); a.download='ledgermatch_discrepancies.csv'; a.click();
 }}
-document.addEventListener('DOMContentLoaded', loadSample);
+document.addEventListener('DOMContentLoaded', () => {{ loadSample(); bindDropZone('payoutCsv', runReconcile); bindDropZone('bankCsv', runReconcile); }});
 """
     g1_body = """
 <div class="hero">
   <h1>#22 · LedgerMatch — Browser-Local Payout Reconciler</h1>
-  <p>Exact integer-cent reconciliation with RFC-4180 CSV parsing, unique internal row UIDs, strict invalid-amount rejection, duplicate-ref warnings & conservation check. <em>Not CPA, tax, or accounting advice.</em></p>
+  <p>Exact integer-cent reconciliation with RFC-4180 CSV parsing, real CSV file upload/drag-drop, unique internal row UIDs, strict invalid-amount rejection & conservation check. <strong data-i18n="privacy">100% Browser-Local · Zero Bytes Uploaded · Not CPA, tax, or legal advice.</strong></p>
 </div>
 <div class="card">
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-    <button class="btn" onclick="runReconcile()">Reconcile Now</button>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+    <button class="btn" data-i18n="run_rec" onclick="runReconcile()">Reconcile Now</button>
+    <label class="btn sec" style="cursor:pointer">Upload Payout CSV<input type="file" accept=".csv,.txt" style="display:none" onchange="loadLocalFileToTextarea(event,'payoutCsv',runReconcile)"/></label>
+    <label class="btn sec" style="cursor:pointer">Upload Bank CSV<input type="file" accept=".csv,.txt" style="display:none" onchange="loadLocalFileToTextarea(event,'bankCsv',runReconcile)"/></label>
     <button class="btn sec" onclick="loadSample()">Load Sample</button>
     <button class="btn sec" onclick="exportRules()">Export Rules JSON</button>
     <button class="btn sec" onclick="exportDisc()">Export Discrepancies CSV</button>
   </div>
   <div class="grid2">
-    <div><label class="muted">Payout CSV</label><textarea id="payoutCsv" rows="8"></textarea></div>
-    <div><label class="muted">Bank Statement CSV</label><textarea id="bankCsv" rows="8"></textarea></div>
+    <div><label class="muted">Payout CSV (<span data-i18n="upload_hint">Drop or pick real local file</span>)</label><textarea id="payoutCsv" rows="8"></textarea></div>
+    <div><label class="muted">Bank Statement CSV (<span data-i18n="upload_hint">Drop or pick real local file</span>)</label><textarea id="bankCsv" rows="8"></textarea></div>
   </div>
   <div style="margin-top:12px"><label class="muted">Reusable Mapping Rules (JSON)</label><textarea id="rulesJson" rows="5"></textarea></div>
 </div>
@@ -437,23 +479,25 @@ function exportDelta() {{
   const csv = ['status,key,en'].concat(lastDeltaRows.map(r=>r.map(x=>`"${{String(x).replace(/"/g,'""')}}"`).join(','))).join('\\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{{type:'text/csv'}})); a.download='lorebridge_delta.csv'; a.click();
 }}
-document.addEventListener('DOMContentLoaded', loadSample);
+document.addEventListener('DOMContentLoaded', () => {{ loadSample(); bindDropZone('baseCsv', runQA); bindDropZone('updCsv', runQA); }});
 """
     g3_body = """
 <div class="hero">
   <h1>#23 · LoreBridge — Deterministic Localization Delta & QA</h1>
-  <p>Supports RFC-4180 quoted Godot CSV & GNU Gettext <code>.po</code> files locally. Note: QA & delta extraction only (no auto-translation or server-side translation memory).</p>
+  <p>Supports real local RFC-4180 Godot CSV & GNU Gettext <code>.po</code> file drag-drop/upload. <strong data-i18n="privacy">100% Browser-Local · Zero Bytes Uploaded · Not CPA, tax, or legal advice.</strong></p>
 </div>
 <div class="card">
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
     <select id="fmtSel" style="max-width:200px" onchange="switchFmt()"><option value="csv">Godot CSV (RFC-4180)</option><option value="po">GNU Gettext .po</option></select>
-    <button class="btn" onclick="runQA()">Run QA & Delta</button>
+    <button class="btn" data-i18n="run_qa" onclick="runQA()">Run QA & Delta</button>
+    <label class="btn sec" style="cursor:pointer">Upload Base (.csv/.po)<input type="file" accept=".csv,.po,.pot,.txt" style="display:none" onchange="loadLocalFileToTextarea(event,'baseCsv',runQA)"/></label>
+    <label class="btn sec" style="cursor:pointer">Upload Updated (.csv/.po)<input type="file" accept=".csv,.po,.pot,.txt" style="display:none" onchange="loadLocalFileToTextarea(event,'updCsv',runQA)"/></label>
     <button class="btn sec" onclick="loadSample()">Load Sample</button>
     <button class="btn sec" onclick="exportDelta()">Export Delta CSV</button>
   </div>
   <div class="grid2">
-    <div><label class="muted">Base Catalog</label><textarea id="baseCsv" rows="7"></textarea></div>
-    <div><label class="muted">Updated Catalog</label><textarea id="updCsv" rows="7"></textarea></div>
+    <div><label class="muted">Base Catalog (<span data-i18n="upload_hint">Drop or pick real local file</span>)</label><textarea id="baseCsv" rows="7"></textarea></div>
+    <div><label class="muted">Updated Catalog (<span data-i18n="upload_hint">Drop or pick real local file</span>)</label><textarea id="updCsv" rows="7"></textarea></div>
   </div>
   <div style="margin-top:12px"><label class="muted">Glossary Termbase (JSON)</label><textarea id="glossJson" rows="4"></textarea></div>
 </div>
@@ -642,10 +686,18 @@ function importOffcuts(ev) {{
   }});
 }}
 
+function exportFirstSvg() {{
+  const svg = document.querySelector('#cutOut svg.cut');
+  if (!svg) return;
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\\n' + svg.outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([xml],{{type:'image/svg+xml'}})); a.download='offcutmind_sheet1.svg'; a.click();
+}}
+
 function init() {{
   const sel = document.getElementById('scSelect');
   sel.innerHTML = SAMPLE.scenarios.map((s,i)=>`<option value="${{i}}">${{s.name}}</option>`).join('');
   sel.onchange = loadPreset;
+  bindDropZone('partsCsv', runCustom);
   loadPreset();
 }}
 document.addEventListener('DOMContentLoaded', init);
@@ -653,14 +705,16 @@ document.addEventListener('DOMContentLoaded', init);
     g5_body = """
 <div class="hero">
   <h1>#25 · OffcutMind — Interactive 2D Sheet Nesting & Offcut Inventory</h1>
-  <p>Enter your own stock sheets, multi-order parts CSV, and workshop offcuts. Export updated inventory after Order A (with unique IDs + unused inputs preserved) and import directly for Order B.</p>
+  <p>Upload or drag-drop real multi-order parts CSV and workshop offcut JSON locally; download SVG cut plans & round-trip inventory. <strong data-i18n="privacy">100% Browser-Local · Zero Bytes Uploaded · Not CPA, tax, or legal advice.</strong></p>
 </div>
 <div class="card">
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
-    <select id="scSelect" style="max-width:340px"></select>
-    <button class="btn" onclick="runCustom()">Run Optimizer</button>
+    <select id="scSelect" style="max-width:300px"></select>
+    <button class="btn" data-i18n="run_cut" onclick="runCustom()">Run Optimizer</button>
+    <label class="btn sec" style="cursor:pointer">Upload Parts CSV<input type="file" accept=".csv,.txt" style="display:none" onchange="loadLocalFileToTextarea(event,'partsCsv',runCustom)"/></label>
     <button class="btn sec" onclick="applyUpdatedToInput()">Feed Output Inventory → Input</button>
     <button class="btn sec" onclick="exportOffcuts()">Export Inventory JSON</button>
+    <button class="btn sec" onclick="exportFirstSvg()">Download Sheet SVG</button>
     <label class="btn sec" style="cursor:pointer">Import JSON<input type="file" accept=".json" style="display:none" onchange="importOffcuts(event)"/></label>
   </div>
   <div class="grid4" style="margin-bottom:12px">
