@@ -60,12 +60,18 @@ class TestG4WorldForge(unittest.TestCase):
         sc = env.score("custom_client")
         self.assertEqual(sc["completed"] + sc["uncompleted"], sc["active_orders"])
 
-        a = col.build_archive(now_utc=datetime(2026, 12, 23, tzinfo=timezone.utc))
-        b = col.build_archive(now_utc=datetime(2026, 12, 24, tzinfo=timezone.utc))
-        self.assertNotEqual(
-            [e["seed"] for e in a["sample_full"]["rotating_hard_episodes"]],
-            [e["seed"] for e in b["sample_full"]["rotating_hard_episodes"]],
-        )
+        orig_data_dir = col.DATA_DIR
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                col.DATA_DIR = Path(tmp)
+                a = col.build_archive(now_utc=datetime(2026, 12, 23, tzinfo=timezone.utc))
+                b = col.build_archive(now_utc=datetime(2026, 12, 24, tzinfo=timezone.utc))
+                self.assertNotEqual(
+                    [e["seed"] for e in a["sample_full"]["rotating_hard_episodes"]],
+                    [e["seed"] for e in b["sample_full"]["rotating_hard_episodes"]],
+                )
+        finally:
+            col.DATA_DIR = orig_data_dir
 
     def test_absent_tech_cannot_complete_jobs(self) -> None:
         ep = {
