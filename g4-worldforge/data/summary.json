@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-24T17:06:52Z",
+  "generated_at": "2026-12-25T17:07:33Z",
   "generator_version": "2.0",
-  "episodes_count": 17,
-  "hard_instances_count": 2,
+  "episodes_count": 18,
+  "hard_instances_count": 3,
   "rotating_pack_seeds": [
+    20261226,
     1010,
     1007,
-    20261225,
-    20261224
+    20261225
   ],
   "archive_cap": 60
 }

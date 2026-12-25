@@ -1,15 +1,74 @@
 {
   "schema_version": "g4-worldforge-index-v2",
   "generator_version": "2.0",
-  "generated_at": "2026-12-24T17:06:52Z",
+  "generated_at": "2026-12-25T17:07:33Z",
   "archive_cap": 60,
-  "episodes_count": 17,
-  "hard_instances_count": 2,
+  "episodes_count": 18,
+  "hard_instances_count": 3,
   "historical_hard_summary": {
-    "total_unique_hard_seen": 2,
+    "total_unique_hard_seen": 3,
     "generator_version": "2.0"
   },
   "episodes": [
+    {
+      "episode_id": "wf-dispatch-hard-20261226",
+      "generator_version": "2.0",
+      "seed": 20261226,
+      "difficulty": "hard",
+      "tech_count": 12,
+      "absent_techs": 5,
+      "order_count": 36,
+      "cancelled_orders": 2,
+      "greedy_nearest": {
+        "policy": "greedy_nearest",
+        "completed": 33,
+        "uncompleted": 1,
+        "active_orders": 34,
+        "sla_breaches": 13,
+        "sla_breach_rate": 0.382,
+        "total_travel_km": 219.5,
+        "total_overtime_min": 109.7,
+        "total_penalty": 756.23,
+        "reward": -756.23
+      },
+      "online_urgent_nearest": {
+        "policy": "online_urgent_nearest",
+        "completed": 34,
+        "uncompleted": 0,
+        "active_orders": 34,
+        "sla_breaches": 13,
+        "sla_breach_rate": 0.382,
+        "total_travel_km": 258.8,
+        "total_overtime_min": 33.2,
+        "total_penalty": 662.03,
+        "reward": -662.03
+      },
+      "offline_priority_sla_oracle": {
+        "policy": "offline_priority_sla_oracle",
+        "completed": 34,
+        "uncompleted": 0,
+        "active_orders": 34,
+        "sla_breaches": 21,
+        "sla_breach_rate": 0.618,
+        "total_travel_km": 324.3,
+        "total_overtime_min": 128.4,
+        "total_penalty": 1016.87,
+        "reward": -1016.87
+      },
+      "priority_sla_first": {
+        "policy": "offline_priority_sla_oracle",
+        "completed": 34,
+        "uncompleted": 0,
+        "active_orders": 34,
+        "sla_breaches": 21,
+        "sla_breach_rate": 0.618,
+        "total_travel_km": 324.3,
+        "total_overtime_min": 128.4,
+        "total_penalty": 1016.87,
+        "reward": -1016.87
+      },
+      "is_hard_instance": true
+    },
     {
       "episode_id": "wf-dispatch-hard-1010",
       "generator_version": "2.0",
