@@ -1,8 +1,8 @@
 {
   "schema_version": "g5-offcutmind-v1",
-  "generated_at": "2026-12-25T17:07:34Z",
-  "scenarios_count": 4,
-  "total_dollars_saved_usd": 225.0,
+  "generated_at": "2026-12-26T17:07:52Z",
+  "scenarios_count": 5,
+  "total_dollars_saved_usd": 337.0,
   "scenarios": [
     {
       "id": "sc-kitchen-cabinet-batch",
@@ -995,6 +995,195 @@
         "savings_valid": true,
         "sheets_saved": 0,
         "dollars_saved_usd": 0.0
+      }
+    },
+    {
+      "id": "sc-acoustic-slatwall",
+      "name": "Acoustic Oak Slat Wall Panels (Grain-Locked)",
+      "input": {
+        "id": "sc-acoustic-slatwall",
+        "name": "Acoustic Oak Slat Wall Panels (Grain-Locked)",
+        "stock_w": 2440,
+        "stock_h": 1220,
+        "stock_cost_usd": 112.0,
+        "kerf": 3,
+        "offcuts": [
+          {
+            "id": "OC-501",
+            "w": 2400,
+            "h": 620
+          },
+          {
+            "id": "OC-502",
+            "w": 1250,
+            "h": 620
+          }
+        ],
+        "parts": [
+          {
+            "label": "FeatureWallTall",
+            "order_id": "ORD-H",
+            "w": 2360,
+            "h": 580,
+            "qty": 1,
+            "allow_rotate": false
+          },
+          {
+            "label": "EntryPanel",
+            "order_id": "ORD-H",
+            "w": 1200,
+            "h": 580,
+            "qty": 2,
+            "allow_rotate": false
+          },
+          {
+            "label": "ReturnTrim",
+            "order_id": "ORD-I",
+            "w": 600,
+            "h": 280,
+            "qty": 4,
+            "allow_rotate": true
+          }
+        ]
+      },
+      "plan": {
+        "stock_w": 2440,
+        "stock_h": 1220,
+        "kerf": 3,
+        "stock_cost_usd": 112.0,
+        "with_offcuts": {
+          "sheets": [
+            {
+              "sheet_id": "OC-502",
+              "source": "offcut",
+              "w": 1250,
+              "h": 620,
+              "placements": [
+                {
+                  "label": "EntryPanel#1",
+                  "order_id": "ORD-H",
+                  "x": 0,
+                  "y": 0,
+                  "w": 1200,
+                  "h": 580,
+                  "rotated": false
+                }
+              ],
+              "salvage": []
+            },
+            {
+              "sheet_id": "OC-501",
+              "source": "offcut",
+              "w": 2400,
+              "h": 620,
+              "placements": [
+                {
+                  "label": "FeatureWallTall",
+                  "order_id": "ORD-H",
+                  "x": 0,
+                  "y": 0,
+                  "w": 2360,
+                  "h": 580,
+                  "rotated": false
+                }
+              ],
+              "salvage": []
+            },
+            {
+              "sheet_id": "NEW-1",
+              "source": "new_stock",
+              "w": 2440,
+              "h": 1220,
+              "placements": [
+                {
+                  "label": "EntryPanel#2",
+                  "order_id": "ORD-H",
+                  "x": 0,
+                  "y": 0,
+                  "w": 1200,
+                  "h": 580,
+                  "rotated": false
+                },
+                {
+                  "label": "ReturnTrim#1",
+                  "order_id": "ORD-I",
+                  "x": 1203,
+                  "y": 0,
+                  "w": 600,
+                  "h": 280,
+                  "rotated": false
+                },
+                {
+                  "label": "ReturnTrim#2",
+                  "order_id": "ORD-I",
+                  "x": 1806,
+                  "y": 0,
+                  "w": 600,
+                  "h": 280,
+                  "rotated": false
+                },
+                {
+                  "label": "ReturnTrim#3",
+                  "order_id": "ORD-I",
+                  "x": 1203,
+                  "y": 283,
+                  "w": 600,
+                  "h": 280,
+                  "rotated": false
+                },
+                {
+                  "label": "ReturnTrim#4",
+                  "order_id": "ORD-I",
+                  "x": 1806,
+                  "y": 283,
+                  "w": 600,
+                  "h": 280,
+                  "rotated": false
+                }
+              ],
+              "salvage": [
+                {
+                  "id": "SALV-NEW-1-1",
+                  "w": 2440,
+                  "h": 637,
+                  "area": 1554280
+                }
+              ]
+            }
+          ],
+          "offcuts_used": 2,
+          "new_stock_used": 1,
+          "cost_usd": 112.0,
+          "utilization_pct": 65.5,
+          "unplaced_count": 0,
+          "unplaced_parts": [],
+          "unused_input_offcuts": [],
+          "salvage_offcuts": [
+            {
+              "id": "SALV-NEW-1-1",
+              "w": 2440,
+              "h": 637,
+              "area": 1554280
+            }
+          ],
+          "updated_offcut_inventory": [
+            {
+              "id": "SALV-NEW-1-1",
+              "w": 2440,
+              "h": 637,
+              "area": 1554280
+            }
+          ]
+        },
+        "fresh_only_baseline": {
+          "new_stock_used": 2,
+          "cost_usd": 224.0,
+          "utilization_pct": 57.7,
+          "unplaced_count": 0
+        },
+        "savings_valid": true,
+        "sheets_saved": 1,
+        "dollars_saved_usd": 112.0
       }
     }
   ]

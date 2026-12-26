@@ -72,6 +72,20 @@ SCENARIOS = [
             {"label": "CrateLid", "order_id": "ORD-G", "w": 1180, "h": 800, "qty": 2, "allow_rotate": True},
         ],
     },
+    {
+        "id": "sc-acoustic-slatwall",
+        "name": "Acoustic Oak Slat Wall Panels (Grain-Locked)",
+        "stock_w": 2440, "stock_h": 1220, "stock_cost_usd": 112.0, "kerf": 3,
+        "offcuts": [
+            {"id": "OC-501", "w": 2400, "h": 620},
+            {"id": "OC-502", "w": 1250, "h": 620},
+        ],
+        "parts": [
+            {"label": "FeatureWallTall", "order_id": "ORD-H", "w": 2360, "h": 580, "qty": 1, "allow_rotate": False},
+            {"label": "EntryPanel", "order_id": "ORD-H", "w": 1200, "h": 580, "qty": 2, "allow_rotate": False},
+            {"label": "ReturnTrim", "order_id": "ORD-I", "w": 600, "h": 280, "qty": 4, "allow_rotate": True},
+        ],
+    },
 ]
 
 

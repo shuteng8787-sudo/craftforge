@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import importlib.util
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -79,6 +81,20 @@ class TestG1Reconciler(unittest.TestCase):
         self.assertEqual(res["summary"]["unexplained_bank_count"], 1)
         self.assertEqual(res["summary"]["total_variance"], "-4.00")
         self.assertTrue(res["summary"]["conservation_ok"])
+
+    def test_cli_reconcile_csv_to_json(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            p_csv = tdir / "payouts.csv"
+            b_csv = tdir / "bank.csv"
+            out_json = tdir / "out.json"
+            p_csv.write_text("payout_id,payout_date,currency,gross,fee\nPO-9,2026-12-20,USD,500.00,15.00\n", encoding="utf-8")
+            b_csv.write_text("ref,date,currency,amount,description\nBK-9,2026-12-21,USD,485.00,PAYOUT PO-9\n", encoding="utf-8")
+            rc = mod.main(["--payouts", str(p_csv), "--bank", str(b_csv), "--out", str(out_json)])
+            self.assertEqual(rc, 0)
+            data = json.loads(out_json.read_text(encoding="utf-8"))
+            self.assertEqual(data["summary"]["matched_count"], 1)
+            self.assertTrue(data["summary"]["conservation_ok"])
 
 
 if __name__ == "__main__":

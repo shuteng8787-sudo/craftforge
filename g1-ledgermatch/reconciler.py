@@ -13,10 +13,12 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import re
 from collections import Counter, defaultdict
 from datetime import date
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from pathlib import Path
 from typing import Any
 
 CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
@@ -381,3 +383,43 @@ def reconcile(
         "classified_bank": classified_bank,
         "unexplained_bank": unexplained_bank,
     }
+
+
+def _load_table(path: Path) -> list[dict[str, Any]]:
+    raw = path.read_text(encoding="utf-8")
+    if path.suffix.lower() == ".json":
+        obj = json.loads(raw)
+        return obj if isinstance(obj, list) else []
+    rows, _ = parse_csv_rows(raw)
+    return rows
+
+
+def main(argv: list[str] | None = None) -> int:
+    """CLI entrypoint to reconcile CSV/JSON payout and bank files locally."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description="LedgerMatch integer-cent payout vs bank reconciler")
+    parser.add_argument("--payouts", required=True, help="Path to payouts CSV or JSON")
+    parser.add_argument("--bank", required=True, help="Path to bank statement CSV or JSON")
+    parser.add_argument("--rules", help="Optional path to JSON rules list")
+    parser.add_argument("--date-window", type=int, default=5, help="Allowed settlement lag days (default: 5)")
+    parser.add_argument("--out", help="Optional output JSON path")
+    args = parser.parse_args(argv)
+
+    rules = json.loads(Path(args.rules).read_text(encoding="utf-8")) if args.rules else []
+    res = reconcile(
+        _load_table(Path(args.payouts)),
+        _load_table(Path(args.bank)),
+        rules=rules if isinstance(rules, list) else [],
+        date_window_days=args.date_window,
+    )
+    rendered = json.dumps(res, ensure_ascii=False, indent=2)
+    if args.out:
+        Path(args.out).write_text(rendered, encoding="utf-8")
+    else:
+        print(rendered)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
