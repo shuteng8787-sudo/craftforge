@@ -1,6 +1,6 @@
 {
   "schema_version": "g3-lorebridge-v1",
-  "generated_at": "2026-12-30T17:13:17Z",
+  "generated_at": "2026-12-31T17:10:55Z",
   "base_csv": "keys,en,zh,es\nUI_PLAY,Play,开始游戏,Jugar\nITEM_BLADE,Starlight Blade,星辉之刃,Hoja Estelar\nHUD_HP,HP: {hp}/{max_hp},生命值：{hp}/{max_hp},PV: {hp}/{max_hp}\n",
   "updated_csv": "keys,en,zh,es\nUI_PLAY,Play,开始游戏,Comenzar la aventura ahora mismo\nITEM_BLADE,Starlight Blade,星光剑,Hoja Estelar\nHUD_HP,HP: {hp}/{max_hp},生命值：{hp},PV: {hp}/{max_hp}\nBOSS_INTRO,[b]Commander %s[/b] arrives!,[b]指挥官 %s 登场！,¡[b]Comandante %s[/b] llega!\nUI_QUIT,Quit,退出,\n",
   "glossary": {
