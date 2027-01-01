@@ -131,7 +131,7 @@ def _load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8", errors="replace"))
 
 
-def _shell(title: str, desc: str, rel_root: str, body_html: str, extra_js: str = "") -> str:
+def _shell(title: str, desc: str, rel_root: str, body_html: str, extra_js: str = "", extra_head: str = "") -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -142,7 +142,7 @@ def _shell(title: str, desc: str, rel_root: str, body_html: str, extra_js: str =
 <meta property="og:title" content="{title}" />
 <meta property="og:description" content="{desc}" />
 <meta property="og:type" content="website" />
-<style>{SHARED_CSS}</style>
+{extra_head}<style>{SHARED_CSS}</style>
 <script>{SHARED_CSV_JS}</script>
 </head>
 <body>
@@ -226,8 +226,43 @@ def build_all() -> dict[str, Any]:
   </div>
 </div>
 """
+    home_json_ld = json.dumps(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "CraftForge",
+                "url": f"{BASE_URL}/",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Web Browser",
+                "license": "https://opensource.org/licenses/MIT",
+                "description": "Zero-token, 100% browser-local operational utilities for payout reconciliation, localization QA, dispatch evaluation, and 2D offcut optimization.",
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "Dataset",
+                "name": "CraftForge WorldForge Dispatch Benchmark & Operational Utilities",
+                "description": "Deterministic browser-local utilities and OpenEnv v2 dispatch benchmark episodes. Not CPA, tax, or legal advice.",
+                "url": f"{BASE_URL}/",
+                "license": "https://opensource.org/licenses/MIT",
+                "dateModified": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "creator": {"@type": "Organization", "name": "CraftForge"},
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{BASE_URL}/data/episodes_index.json"},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{BASE_URL}/data/sample_episodes.json"},
+                ],
+            },
+        ],
+        ensure_ascii=False,
+    )
     (DIST_DIR / "index.html").write_text(
-        _shell("CraftForge — Zero-Token Operational Utilities", "Browser-local e-commerce payout reconciliation, Godot CSV/.po localization QA, agent dispatch RL benchmark, and interactive 2D offcut optimizer.", "", home_body),
+        _shell(
+            "CraftForge — Zero-Token Operational Utilities",
+            "Browser-local e-commerce payout reconciliation, Godot CSV/.po localization QA, agent dispatch RL benchmark, and interactive 2D offcut optimizer.",
+            "",
+            home_body,
+            extra_head=f'<script type="application/ld+json">{home_json_ld}</script>\n',
+        ),
         encoding="utf-8",
     )
 
